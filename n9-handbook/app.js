@@ -345,8 +345,6 @@ function setSite(k){
   document.getElementById("ttl-b").textContent = x.title;
   document.getElementById("ttl-s").textContent = x.sub;
   const mk = document.getElementById("mark"); mk.innerHTML = x.mark; mk.style.display = x.mark ? "" : "none";
-  document.getElementById("tab-n9").classList.toggle("on", k === "n9");
-  document.getElementById("tab-ri").classList.toggle("on", k === "ri");
   document.title = k === "ri" ? "Rhodes Island" : "November-9 Handbook";
   document.body.classList.toggle("ri", k === "ri");
   document.getElementById("sitefoot").textContent = x.est;
@@ -471,6 +469,8 @@ function route(){
   else if (page === "rhodes-island/units") { html = rhodesUnits(); site = "ri"; }
   else if (page === "rhodes-island/preparation") { html = rhodesPrep(); site = "ri"; }
   else html = home();
+  const own = (window.DEFAULT_ROUTE || "#/home").indexOf("rhodes") > -1 ? "ri" : "n9";
+  if (site !== own) { location.replace(window.DEFAULT_ROUTE); return; }
   setSite(site);
   app.innerHTML = html;
   window.scrollTo(0, 0);
