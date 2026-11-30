@@ -220,3 +220,4 @@ body.ri .drill.done{background:rgba(58,150,255,.12)}
 .intro{color:#ddd6cd}
 .xlink{margin-top:26px;font:600 .74rem/1.5 var(--mono);letter-spacing:.08em;color:var(--muted)}
 .xlink a{color:var(--o);text-decoration:none;border-bottom:1px dotted var(--o)}
+@media(max-width:520px){.drill .main{grid-column:1/-1}.drill{gap:8px 12px;align-items:center}}

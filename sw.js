@@ -1,5 +1,5 @@
 // Cache-first service worker shared by both pages. Bump VERSION whenever you change any file so devices refresh.
-const VERSION = "n9-v13";
+const VERSION = "n9-v14";
 const FILES = ["./", "./index.html", "./rhodes-island.html", "./style.css", "./app.js",
   "./manifest-n9.webmanifest", "./manifest-ri.webmanifest",
   "./icon-n9-180.png", "./icon-n9-192.png", "./icon-n9-512.png",
