@@ -1192,17 +1192,19 @@ function updateProgress(k){
 // ---- Rhodes Island (The Cassandra Initiative) ----
 const SITES = {
   n9: { title:"November-9", sub:"CABAL Special Team // Unit Handbook", mark:"", est:"Established in 2024" },
-  ri: { title:"The Cassandra Initiative", sub:"Rhodes Island // CABAL Tactical International", mark:'<img src="img/rook.png" alt="">', est:"Established in 2020" }
+  ri: { title:"The Cassandra Initiative", sub:"Rhodes Island // CABAL Tactical International", mark:'<img src="img/rook.png" alt="">', est:"Established in 2020" },
+  cef: { title:"CEF Raiders", sub:"Contingency Expeditionary Force // Rhodes Island", mark:'<img src="img/cef.png" alt="">', est:"Contingency Expeditionary Force" }
 };
 function setSite(k){
   const x = SITES[k];
   document.getElementById("ttl-b").textContent = x.title;
   document.getElementById("ttl-s").textContent = x.sub;
   const mk = document.getElementById("mark"); mk.innerHTML = x.mark; mk.style.display = x.mark ? "" : "none";
-  document.title = k === "ri" ? "Rhodes Island" : "November-9 Handbook";
+  document.title = k === "ri" ? "Rhodes Island" : k === "cef" ? "CEF Raiders" : "November-9 Handbook";
   document.body.classList.toggle("ri", k === "ri");
+  document.body.classList.toggle("cef", k === "cef");
   document.getElementById("sitefoot").textContent = x.est;
-  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = k === "ri" ? "#3a96ff" : "#100f0d";
+  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = k === "ri" ? "#3a96ff" : k === "cef" ? "#7d7a52" : "#100f0d";
 }
 const sech = t => `<div class="sec-h nocode cut"><h2>${t}</h2></div>`;
 
@@ -1225,6 +1227,9 @@ function rhodesHome(){
   <div class="tiles">
     <a class="tile cut" href="#/rhodes-island/units"><span class="idx">01</span><b>Units &amp; Branches</b><span class="go"><span>ACCESS</span><span>&#9654;</span></span></a>
     <a class="tile cut" href="#/rhodes-island/preparation"><span class="idx">02</span><b>Preparation</b><span class="go"><span>ACCESS</span><span>&#9654;</span></span></a>
+    <a class="tile cut" href="#/rhodes-island/roadmap"><span class="idx">03</span><b>Restart Roadmap</b><span class="go"><span>ACCESS</span><span>&#9654;</span></span></a>
+    <a class="tile cut" href="#/rhodes-island/library"><span class="idx">04</span><b>Field Library</b><span class="go"><span>ACCESS</span><span>&#9654;</span></span></a>
+    <a class="tile cut" href="#/rhodes-island/resources"><span class="idx">05</span><b>Resource Library</b><span class="go"><span>ACCESS</span><span>&#9654;</span></span></a>
   </div>`;
 }
 
@@ -1250,6 +1255,8 @@ function rhodesUnits(){
       <h3>CEF "Raiders"</h3>
       <p>CEF, the Contingency Expeditionary Force, serves as the specialized combative force for RHODES ISLAND, specializing in forward recon, security, protection, area denial, and rapid seizure of territory. The CEF is made up of the best of the best, and draws multidisciplinary personnel from all branches of RHODES ISLAND. The CEF, along with N-9, are the only two units that exist and operate prior to the activation of the contingency.</p>
       <p>The CEF logo is the CABAL TACTICAL tower, bearing the signature skull from their namesake: MARSOC, or the Marine Raiders. The tower is usually flanked on either side by scimitars, and sometimes encircled by a wreath.</p>
+      <p>The CEF has a portal of its own, covering its mission, organization, selection, and training.</p>
+      <a class="btn cut" href="cef.html#/cef">Open CEF Raiders portal &#9654;</a>
     </div>
   </article>`;
 }
@@ -1261,15 +1268,130 @@ function rhodesPrep(){
   <p>In preparation for the potential activation of RHODES ISLAND in the near or far future, we recommend that you procure a few items as initial preparedness, depending on the field that you were chosen for:</p>
   <p>General Items include, but are not limited to: basic first aid supplies, 14-days of adequate water and food, durable clothing, a backpack or satchel, and any other amenities you feel are necessary (a tarp, tent, camping stove, etc.)</p>
   <p>If you have previous military, law enforcement, firearm, or tactical training, we recommend that you bring any firearms or ammunition you own and can carry (common calibers preferred: 9mm, 45., 5.56x45mm, .223, .308, etc.), as well as any body armor or personal protection equipment you own.</p>
-  <p>If you specialize in the medical, scientific, or technological fields we recommend that you bring equipment pertaining to your professions that allow you to utilize your skills in the field.</p>`;
+  <p>If you specialize in the medical, scientific, or technological fields we recommend that you bring equipment pertaining to your professions that allow you to utilize your skills in the field.</p>
+  <p>For what to learn, train, and bring for your field, see the <a class="linkcode" href="#/rhodes-island/library">Field Library</a> and the <a class="linkcode" href="#/rhodes-island/roadmap">Restart Roadmap</a>.</p>`;
+}
+
+
+function rhodesNav(){ return ""; }
+function rhodesLibrary(){
+  const list = RFIELDS.map(f => `<a class="pipe cut" href="#/rhodes-island/field/${f.id}"><span class="code cut">${f.code}</span><span class="ptitle">${esc(f.title)}</span><span class="pwhen">${esc(f.quals)}</span></a>`).join("");
+  return `${crumbs([["Rhodes Island","#/rhodes-island"],["Field Library"]])}
+  <p class="eyebrow">// Instruction for first wave agents</p>
+  <h1>Field Library</h1>${rule}
+  <p>One page for each field that keeps modern life running. Every page gives the mission, what to do in what order, the core knowledge, what to train and bring now, and where to find the best free references. Each also has flashcards and a quiz.</p>
+  <p class="callout cut">Start with <a class="linkcode" href="#/rhodes-island/roadmap">the Restart Roadmap</a>, then read the field you were chosen for, and then the fields that depend on yours. Build your own offline copy of the <a class="linkcode" href="#/rhodes-island/resources">Resource Library</a>.</p>
+  <div class="pipes">${list}</div>`;
+}
+function fieldPage(id){
+  const d = RFDECKS.find(x => x.id === id);
+  if (!d) return rhodesLibrary();
+  return `${crumbs([["Rhodes Island","#/rhodes-island"],["Field Library","#/rhodes-island/library"],[d.code]])}
+  <p class="eyebrow">// ${esc(d.quals)}</p>
+  <h1>${esc(d.title)} <span class="tag">${d.code}</span></h1>${rule}
+  <p>${lk(d.blurb)}</p>
+  <div class="segs" role="tablist"><button data-m="ref" class="on">Reference</button><button data-m="cards">Flashcards</button><button data-m="quiz">Quiz</button></div>
+  <div id="sbody"></div>`;
+}
+function rhodesRoadmap(){
+  const phases = [
+    ["Phase 0","Days 0 to 14","Safety first. Account for people. Water, shelter, first aid, and a radio link. Count everything you have."],
+    ["Phase 1","Weeks 2 to 12","Safe water and latrines. Clinic. First gardens and food rationing. Power for the critical loads. Written records."],
+    ["Phase 2","Months 3 to 12","First harvest and preserved food. A workshop and a repair stock. A school. Radio network. A seed bank."],
+    ["Phase 3","Years 1 to 3","Make consumables: soap, lime, charcoal, brick, leather. Reliable local power. Better tools and machines. Trade with neighbors."],
+    ["Phase 4","Years 3 to 10","Glass, paper, metals, and machine tools. Medicine and lab work. Electronics repair. Teaching the next generation."]
+  ].map(r => `<li class="lesson cut"><b>${esc(r[0])} <span class="pwhen">${esc(r[1])}</span></b>${esc(r[2])}</li>`).join("");
+  return `${crumbs([["Rhodes Island","#/rhodes-island"],["Restart Roadmap"]])}
+  <p class="eyebrow">// Plan</p>
+  <h1>Restart Roadmap</h1>${rule}
+  <p>RHODES ISLAND exists so that a collapse does not erase modern life. The goal is not only to survive but to keep medicine, technology, production, and infrastructure alive and growing. This page gives the order of work and the rules that guide it.</p>
+  <div class="sub">Rules of the roadmap</div>
+  <ul class="sq">
+    <li><b>Safety and law first.</b> RHODES ISLAND is a backup plan. It works lawfully, with civil authority where it exists, and it is only activated when absolutely needed.</li>
+    <li><b>Salvage, then repair, then make.</b> Using what already exists is far easier than making from scratch. Make new things when salvage runs out.</li>
+    <li><b>Rule of threes (rough guide).</b> About 3 minutes without air, 3 hours in harsh weather without shelter, 3 days without water, 3 weeks without food. Work in that order.</li>
+    <li><b>Water and waste before medicine.</b> Clean water and sanitation prevent more deaths than any treatment.</li>
+    <li><b>Knowledge is the most valuable stock.</b> Knowledge is spread across many people. Find them, write it down, and pair every expert with an apprentice.</li>
+    <li><b>Write everything down.</b> Records of people, supplies, decisions, and results.</li>
+    <li><b>Build redundancy.</b> Two sources of water, two ways to communicate, three copies of the library.</li>
+  </ul>
+  <div class="sub">The five phases</div>
+  <ul class="lessons">${phases}</ul>
+  <div class="sub">Which fields lead each phase</div>
+  <div class="tblw"><table class="tbl"><thead><tr><th>Phase</th><th>Lead fields</th></tr></thead><tbody>
+    <tr><td>0</td><td>${lk("RF.1 medicine, RF.2 water, RF.4 shelter, RF.7 communications, RF.11 leadership")}</td></tr>
+    <tr><td>1</td><td>${lk("RF.2 water and sanitation, RF.1 clinic, RF.3 food, RF.6 power, RF.11 records")}</td></tr>
+    <tr><td>2</td><td>${lk("RF.3 harvest and storage, RF.5 workshop, RF.9 school, RF.7 radio network")}</td></tr>
+    <tr><td>3</td><td>${lk("RF.8 materials, RF.6 power, RF.5 machines, RF.4 building, RF.11 trade")}</td></tr>
+    <tr><td>4</td><td>${lk("RF.8 materials, RF.5 machine tools, RF.1 medicine production, RF.7 electronics, RF.9 education, RF.10 culture")}</td></tr>
+  </tbody></table></div>
+  <div class="sub">What the first wave is for</div>
+  <p>The first wave does not rebuild everything. It keeps the most important skills and records alive through the hardest years and trains the people who will carry them forward. Read your field page, train for it now, and keep your kit ready.</p>
+  <div class="btnrow" style="margin-top:22px"><a class="btn cut" href="#/rhodes-island/library">Open the Field Library &#9654;</a><a class="btn cut" href="#/rhodes-island/resources">Open the Resource Library &#9654;</a></div>`;
+}
+const RES = [
+ ["Build your own offline library",[
+  ["Kiwix","A free offline reader. It opens compressed content files (ZIM files) with no internet. Wikipedia, Project Gutenberg, medical collections, and more are available. Wikipedia comes in a full version, a no-pictures version, and a mini version that keeps only article introductions and is about 95 percent smaller.","https://library.kiwix.org"],
+  ["Kiwix Hotspot","Serves the whole library over a local Wi-Fi network from a small computer, so phones can read it with no internet.","https://www.kiwix.org"],
+  ["Project Gutenberg","Free public-domain books, including old technical and military manuals. Downloadable for offline use.","https://www.gutenberg.org"],
+  ["Internet Archive","Scans of books and manuals you can download as PDF, such as public training manuals.","https://archive.org"],
+  ["Long Now Manual for Civilization","A list of about 3,500 books chosen to sustain or rebuild civilization. Use it to pick your own printed shelf.","https://longnow.org/ideas/how-can-we-create-a-manual-for-civilization/"]
+ ]],
+ ["Medicine and public health",[
+  ["Hesperian Health Guides","Where There Is No Doctor, Where There Is No Dentist, A Book for Midwives, and more. HealthWiki gives free digital access to many titles.","https://hesperian.org"],
+  ["WHO Model List of Essential Medicines","The core medicines a basic health system needs (over 520 in the 2025 edition).","https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists"]
+ ]],
+ ["Water, sanitation, and shelter",[
+  ["The Sphere Handbook","The humanitarian minimum standards for water, sanitation, food, shelter, and health.","https://www.spherestandards.org/handbook"],
+  ["WEDC guides","Illustrated guides on water, sanitation, and hygiene, free to download.","https://lboro.ac.uk/research/wedc/resources/pubs/guides"],
+  ["Practical Action technical briefs","Short, practical briefs on energy, water, farming, construction, and small-scale manufacturing.","https://infohub.practicalaction.org"]
+ ]],
+ ["Food and farming",[
+  ["Seed Savers Exchange","How to save seed, and a large collection of heirloom and open-pollinated varieties.","https://www.seedsavers.org/how-to-save-seeds"]
+ ]],
+ ["Building, making, and machines",[
+  ["Open Source Ecology","The Global Village Construction Set: open designs for 50 machines. Not all are finished, so test before you rely on them.","https://wiki.opensourceecology.org"],
+  ["Public training manuals","Old US Army technical manuals, such as Fundamentals of Machine Tools (TC 9-524), can be found on the Internet Archive and Project Gutenberg.","https://archive.org"]
+ ]],
+ ["Overview, civil defense, and communications",[
+  ["The Knowledge, by Lewis Dartnell","A book about how to rebuild key technologies after a disaster, using salvaged materials where possible.","https://penguinrandomhouse.com/books/312366/the-knowledge-by-lewis-dartnell"],
+  ["Nuclear War Survival Skills (ORNL-5037)","A civil defense manual by Cresson Kearny, first published by Oak Ridge National Laboratory in 1979, with shelter and survival instructions. Later editions add copyrighted changes.","https://www.osti.gov/biblio/814213"],
+  ["ARRL new ham resources","How to get an amateur radio license, a class near you, and the Technician question pool.","https://www.arrl.org/new-ham-resources"]
+ ]]
+];
+function rhodesResources(){
+  const groups = RES.map(g => `<div class="sub">${esc(g[0])}</div>${g[1].map(r => `<article class="unit cut" style="grid-template-columns:1fr"><div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p><a class="btn cut" href="${esc(r[2])}" target="_blank" rel="noopener">Open &#9654;</a></div></article>`).join("")}`).join("");
+  return `${crumbs([["Rhodes Island","#/rhodes-island"],["Resource Library"]])}
+  <p class="eyebrow">// Where to find it</p>
+  <h1>Resource Library</h1>${rule}
+  <p>Free, well-known references for every field. These links need the internet, so the most important step is to <b>download them now and keep copies offline</b>.</p>
+  <div class="sub">Build your personal offline vault</div>
+  <ul class="sq">
+    <li><b>Pick your storage.</b> A phone, a laptop, and an external drive or two. Wikipedia with pictures needs a large amount of space, so start with the mini or no-pictures versions if space is short.</li>
+    <li><b>Download.</b> Install Kiwix, then download the collections you need. Save the PDF manuals for your field.</li>
+    <li><b>Test it with the internet off.</b> Open every file in airplane mode.</li>
+    <li><b>Keep three copies in different places.</b> Power drives on from time to time, because storage can fail.</li>
+    <li><b>Print the vital pages.</b> Paper needs no power. Print the first aid, water treatment, and your field's key pages.</li>
+    <li><b>Share with your group.</b> Copy the library to a drive for each person you trust.</li>
+  </ul>
+  ${groups}
+  <p class="callout cut">Links go to outside websites and may change. Check any medical, electrical, or chemical instruction against a current official source and a trained person before you rely on it.</p>`;
 }
 
 // ---- Field Guide ----
 // turn "NQ.S1" / "NQ.F3" in text into links to that qualification section
 const QKEY = {S:"shooting", F:"firstaid", P:"physical", N:"nav", M:"movement", R:"radio", L:"leadership", T:"judgment"};
-const lk = t => esc(t).replace(/NQ\.(S\.A|[SFPNMRLT]\d)|SG\.(\d+|Q)\b/g, (m, c, n) => c
-  ? `<a class="linkcode" href="#/qualification/${QKEY[c[0]]}@NQ.${c}">NQ.${c}</a>`
-  : `<a class="linkcode" href="#/study/${n === "Q" ? "sgq" : "sg" + n}">SG.${n}</a>`);
+const SITEKEY = () => { const r = window.DEFAULT_ROUTE || ""; return r.indexOf("rhodes") > -1 ? "ri" : r.indexOf("#/cef") > -1 ? "cef" : "n9"; };
+const ON_RI = () => SITEKEY() === "ri";
+const lk = t => esc(t).replace(/NQ\.(S\.A|[SFPNMRLT]\d)|SG\.(\d+|Q)\b|RF\.(\d+)\b|CF\.(\d+)\b/g, (m, c, n, r, f) => {
+  const k = SITEKEY();
+  if (f) return k === "cef" ? `<a class="linkcode" href="#/cef/study/cf${f}">${m}</a>` : m;
+  if (r) return k === "ri" ? `<a class="linkcode" href="#/rhodes-island/field/rf${r}">${m}</a>` : k === "cef" ? `<a class="linkcode" href="rhodes-island.html#/rhodes-island/field/rf${r}">${m}</a>` : m;
+  const pre = k === "cef" ? "index.html" : "";
+  if (k === "ri") return m;
+  return c ? `<a class="linkcode" href="${pre}#/qualification/${QKEY[c[0]]}@NQ.${c}">NQ.${c}</a>`
+    : `<a class="linkcode" href="${pre}#/study/${n === "Q" ? "sgq" : "sg" + n}">SG.${n}</a>`;
+});
 
 function fieldGuide(){
   const g = FIELDGUIDE;
@@ -1578,16 +1700,1015 @@ const genOne = id => { const g = GEN[id]; return g ? pick(g)() : null; };
 const genSet = (id, n) => { const g = GEN[id]; if (!g) return []; const out = [], seen = new Set(); let t = 0; while (out.length < n && t++ < n * 8) { const f = g[out.length % g.length]; const q = (t % 2 ? pick(g) : f)(); if (!seen.has(q.q)) { seen.add(q.q); out.push(q); } } return out; };
 /* ============ END EXTRA ============ */
 
+/* ============ RHODES ISLAND FIELD LIBRARY ============ */
+const RFIELDS = [
+ { id:"rf1", code:"RF.1", title:"Medicine & Public Health", quals:"Doctors, nurses, medics, pharmacists, dentists, midwives, vets, health workers",
+   blurb:"Keep people alive and healthy, and keep modern medicine going: clean care, medicine stocks, records, and the skills to teach others.",
+   ref:[
+    {h:"Mission", p:"Stop deaths from injury and disease in the first weeks, then rebuild a health system: a clinic, supplies, trained helpers, and records. Most early deaths come from bleeding, dirty water, infection, and untreated long-term illness, so those come first."},
+    {h:"Priorities by phase", cols:["When","Focus"], rows:[
+      ["First 30 days","Trauma care with MARCHE (SG.4). Clean water, handwashing, and latrines (RF.2). A clinic space apart from sleeping areas. Isolate sick people. Count medicines, supplies, and trained people."],
+      ["First year","List every patient who needs daily medicine, because their supply runs out first. Mother and child care, clean childbirth, child nutrition checks, dental pain care, mental health support. Train community health workers."],
+      ["Years 2 to 5","Make what you can: oral rehydration solution, soap, clean bandages. Rebuild sterilizing, microscopy, simple surgery, and a vaccine cold chain. Start apprenticeships so skills are passed on."],
+      ["Long term","Medical school by apprenticeship and teaching books, laboratories, medicine production, and a working hospital."]
+    ]},
+    {h:"Core knowledge", list:[
+      "Treat life threats in order with MARCHE (SG.4), and sort casualties by urgency (triage).",
+      "Diarrheal disease is a major killer. Dehydration is treated with oral rehydration solution: 1 liter of clean water with 6 level teaspoons of sugar and half a level teaspoon of salt. Measure level. Never add extra salt.",
+      "Clean hands, clean water, and safe waste disposal prevent more disease than any medicine (RF.2).",
+      "Sterilize instruments with steam under pressure (an autoclave or pressure cooker). Boiling alone does not kill all spores.",
+      "Antibiotics cannot be easily remade, so use them only when needed. Misuse breeds resistant germs.",
+      "Clean childbirth: clean hands, clean surface, clean cord tie, and a clean blade.",
+      "Keep a written record of every patient, treatment, and medicine given, with dates."
+    ]},
+    {h:"Skills to train now", list:[
+      "Stop the Bleed, CPR and AED, and a Red Cross or equivalent first aid course.",
+      "Wilderness first aid or EMT, and a tactical casualty care course if you can.",
+      "Community health worker training, midwifery or childbirth basics, and dental assistant skills.",
+      "Teaching others: a health worker who can teach multiplies the clinic."
+    ]},
+    {h:"Bring and keep ready", list:[
+      "Your own medical kit, instruments, stethoscope, blood pressure cuff, thermometer, pulse oximeter, and sterile gloves.",
+      "Any medicine you rely on every day, with its written name and dose.",
+      "Printed medical references (see below). Do not rely on a phone alone.",
+      "Notebooks and pencils for patient records."
+    ]},
+    {h:"Reference library", list:[
+      "Where There Is No Doctor, Where There Is No Dentist, A Book for Midwives, Where Women Have No Doctor, and Helping Health Workers Learn (Hesperian Health Guides).",
+      "Pocket Where There Is No Doctor: First Aid, and A Community Guide to Environmental Health (Hesperian).",
+      "The WHO Model List of Essential Medicines, which lists the core medicines a basic health system needs.",
+      "Medical Wikipedia and other health collections for the Kiwix offline reader.",
+      "The health chapter of the Sphere Handbook."
+    ]},
+    {h:"Works with", p:"RF.2 water and sanitation, RF.3 food and nutrition, RF.8 materials (soap, bandages), RF.6 power for refrigeration, and RF.11 for records and rationing."}
+   ],
+   cards:[
+    ["Which problem do you treat first in MARCHE?","Massive bleeding."],
+    ["What is triage?","Sorting casualties by urgency so the most lives are saved."],
+    ["What is the home recipe for oral rehydration solution?","1 liter clean water, 6 level teaspoons sugar, half a level teaspoon salt."],
+    ["Why must you measure oral rehydration salt level and never add extra?","Too much salt is dangerous."],
+    ["Which diseases spread fast when water and sanitation fail?","Diarrheal diseases such as cholera, typhoid, and dysentery."],
+    ["What is the reliable way to sterilize instruments?","Steam under pressure: an autoclave or pressure cooker."],
+    ["Does boiling alone sterilize instruments?","No. It does not kill all spores."],
+    ["Which patients should you list first because their medicine runs out first?","People who need daily medicine, such as insulin, heart, blood pressure, seizure, and asthma patients."],
+    ["Why use antibiotics only when needed?","They cannot be easily remade, and misuse breeds resistant germs."],
+    ["What four things must be clean in childbirth?","Hands, surface, cord tie, and blade."],
+    ["How many medicines are on the 2025 WHO Essential Medicines List?","Over 520."],
+    ["Which Hesperian book is a general village health manual?","Where There Is No Doctor."],
+    ["Which Hesperian book covers teeth?","Where There Is No Dentist."],
+    ["Which two habits prevent the most disease for the least cost?","Clean drinking water and handwashing with soap."],
+    ["Why keep patient records?","So treatment, doses, and outcomes are not lost when staff change."],
+    ["Where should the clinic be placed?","Apart from sleeping areas, with separate space for sick people."]
+   ]},
+
+ { id:"rf2", code:"RF.2", title:"Water, Sanitation & Hygiene", quals:"Plumbers, water-plant operators, public health, civil engineers, environmental health",
+   blurb:"Clean water and safe waste disposal. The first systems to build, and the ones that prevent the most deaths.",
+   ref:[
+    {h:"Mission", p:"Give every person enough safe water, keep human waste away from water and food, and make handwashing normal. Fix this first and everything else is easier."},
+    {h:"Planning numbers (Sphere Handbook)", cols:["Item","Number"], rows:[
+      ["Water use per person per day","At least 15 liters for drinking, cooking, and hygiene. Survival minimum at the very start of an emergency is about 7.5 liters."],
+      ["People per toilet","No more than 20 in an emergency."],
+      ["People per hand pump or well","About 500 per hand pump. About 250 per tap."],
+      ["Soap","About 250 grams per person per month."],
+      ["Covered living space","About 3.5 square meters per person."],
+      ["Food energy","About 2,100 kilocalories per person per day."]
+    ]},
+    {h:"Making water safe", list:[
+      "First, protect the source and let muddy water settle, then pour it through a clean cloth. Cloudy water is harder to disinfect.",
+      "Boil to a rolling boil for 1 minute, or 3 minutes at high elevation (above about 2,000 meters or 6,500 feet).",
+      "Chlorine: use unscented household bleach and follow a current CDC or EPA dosing table, because bleach strength varies. Wait 30 minutes. There should be a faint chlorine smell.",
+      "A hollow-fiber or ceramic filter removes germs, but not all chemicals. Treat after filtering if the source is doubtful.",
+      "Store treated water in clean, covered, narrow-necked containers and draw it with a clean cup or tap.",
+      "Never mix bleach with ammonia or acids. It makes toxic gas."
+    ]},
+    {h:"Sanitation", list:[
+      "Use pit latrines or pour-flush toilets, not flush toilets, which need a lot of water.",
+      "Put latrines at least 30 meters from any water source and downhill of it, and never where flooding can reach them.",
+      "Wash hands with soap after the toilet and before handling food.",
+      "Bury or burn trash away from water. Keep food covered and store it off the ground to limit flies and rats.",
+      "Protect springs and wells with a cap, a drain, and a fence against animals."
+    ]},
+    {h:"Skills to train now", list:[
+      "Water treatment and distribution operator courses.",
+      "Basic plumbing, pipe fitting, and pump repair.",
+      "Environmental health inspection, and hand-dug well and spring protection."
+    ]},
+    {h:"Bring and keep ready", list:[
+      "Water filters and spare cartridges, chlorine or purification tablets, and clean storage containers.",
+      "Test strips for chlorine and pH, a thermometer, and a water bottle.",
+      "Pipe, fittings, a hand pump if you have one, and a shovel."
+    ]},
+    {h:"Reference library", list:[
+      "The Sphere Handbook, water supply, sanitation, and hygiene chapter.",
+      "WEDC guides and technical briefs: household water storage, an introduction to pit latrines, protecting a spring, lining a hand-dug well, and rainwater collection.",
+      "Practical Action technical briefs on water and sanitation, including compost toilets.",
+      "A Community Guide to Environmental Health (Hesperian)."
+    ]},
+    {h:"Works with", p:"RF.1 health, RF.4 construction (latrines, cisterns), RF.5 pumps and pipes, RF.6 power for pumping."}
+   ],
+   cards:[
+    ["How much water per person per day is the Sphere planning minimum?","At least 15 liters."],
+    ["What is the survival minimum at the start of an emergency?","About 7.5 liters per person per day."],
+    ["How many people per toilet in an emergency?","No more than 20."],
+    ["How many people can one hand pump serve?","About 500."],
+    ["How long do you boil water?","1 minute at a rolling boil, or 3 minutes at high elevation."],
+    ["Above what elevation do you boil for 3 minutes?","About 2,000 meters (6,500 feet)."],
+    ["How long should chlorinated water stand before drinking?","30 minutes."],
+    ["Why let muddy water settle and strain it first?","Cloudy water is harder to disinfect."],
+    ["What must you never mix with bleach?","Ammonia or acids, because they make toxic gas."],
+    ["How far should a latrine be from a water source?","At least 30 meters, downhill of it."],
+    ["Why use pit latrines instead of flush toilets?","Flush toilets use a lot of water."],
+    ["When do you wash hands with soap?","After the toilet and before handling food."],
+    ["How much soap is planned per person per month?","About 250 grams."],
+    ["Why protect a spring with a cap and a fence?","To keep out animals and runoff."],
+    ["How should treated water be stored?","In clean, covered, narrow-necked containers."]
+   ]},
+
+ { id:"rf3", code:"RF.3", title:"Agriculture & Food", quals:"Farmers, ranchers, gardeners, food scientists, cooks, bakers, butchers",
+   blurb:"Grow, store, and preserve enough food, keep seeds alive, and build soil that will feed the next generation.",
+   ref:[
+    {h:"Mission", p:"Feed everyone this season, and make sure there is enough seed and healthy soil for next season and the years after."},
+    {h:"Priorities by phase", cols:["When","Focus"], rows:[
+      ["First 30 days","Count stored food and plan rations. Protect it from rats and damp. Plant fast crops such as radishes and leafy greens. Save every seed from what you eat."],
+      ["First year","Grow calories first: potatoes, beans, corn, squash, and grains suited to your climate. Keep small livestock. Preserve the harvest by drying, salting, fermenting, and pressure canning."],
+      ["Years 2 to 5","Rotate crops, compost, and plant nitrogen-fixing legumes. Plant orchards. Add irrigation, a grain mill, and animal power or a repaired tractor."],
+      ["Long term","Seed banks, plant breeding for local conditions, food surplus for trade, and an agricultural school."]
+    ]},
+    {h:"Core knowledge", list:[
+      "Open-pollinated and heirloom plants grow true from saved seed. Hybrid seed saved from hybrid plants usually does not.",
+      "Store seed cool, dry, and sealed. Viability varies: eggplant and melon seed can last about 5 years, onion and sweet corn seed about 1 year, and many others 2 to 3 years.",
+      "Germination test: put 10 seeds on a damp paper towel and count how many sprout. 8 of 10 is 80 percent.",
+      "Squash and corn cross easily, so separate varieties or hand-pollinate squash to keep seed pure.",
+      "Soil fertility comes from compost, manure, ash, and legumes. Rotate crops to break pest cycles.",
+      "Low-acid foods (meat, vegetables, beans) must be pressure canned. A boiling-water bath is only safe for high-acid foods such as fruit and pickles. Never taste to check. Throw out swollen cans or jars that spurt or smell wrong.",
+      "Plan about 2,100 kilocalories per person per day."
+    ]},
+    {h:"Skills to train now", list:[
+      "Grow a garden through a full year, saving seed from at least three crops.",
+      "Pressure canning, drying, fermenting, and curing, using a current USDA guide.",
+      "Basic animal care, butchering, and milking, and soil testing."
+    ]},
+    {h:"Bring and keep ready", list:[
+      "Open-pollinated seed for your zone, in sealed packets with the variety and year written on them.",
+      "Hand tools: shovel, hoe, rake, a sickle or scythe, pruners, and a wheelbarrow if you can.",
+      "Canning jars and spare lids, salt, a hand grain mill, and a notebook to log planting dates and yields."
+    ]},
+    {h:"Reference library", list:[
+      "The Seed Garden (Seed Savers Exchange) and the Seed Savers Exchange seed-saving pages.",
+      "The USDA Complete Guide to Home Canning.",
+      "Practical Action technical briefs on agriculture and food processing.",
+      "Your local extension service publications for your climate zone."
+    ]},
+    {h:"Works with", p:"RF.2 irrigation and clean wash water, RF.1 nutrition, RF.5 tools and machines, RF.8 soap and tanning, RF.11 distribution."}
+   ],
+   cards:[
+    ["Which seeds grow true when saved?","Open-pollinated and heirloom varieties."],
+    ["Why not save seed from hybrid plants?","The offspring usually do not match the parent."],
+    ["How should seed be stored?","Cool, dry, and sealed."],
+    ["How long do eggplant and melon seeds last?","About 5 years."],
+    ["How long do onion and sweet corn seeds last?","About 1 year."],
+    ["How do you test seed germination?","Sprout 10 seeds on a damp paper towel and count how many sprout."],
+    ["10 seeds sprouted 8. What is the germination rate?","80 percent."],
+    ["Which crops cross easily and need isolation?","Squash and corn."],
+    ["Which foods must be pressure canned?","Low-acid foods: meat, vegetables, and beans."],
+    ["Which foods are safe in a boiling-water bath?","High-acid foods such as fruit and pickles."],
+    ["What do you do with a swollen can or a jar that spurts?","Throw it out. Never taste it."],
+    ["How many kilocalories per person per day do you plan for?","About 2,100."],
+    ["What gives soil nitrogen without fertilizer?","Legumes such as beans and peas, plus compost and manure."],
+    ["Why rotate crops?","To break pest and disease cycles and keep soil fertile."],
+    ["Why write the variety and year on seed packets?","So you know what it is and how old it is."]
+   ]},
+
+ { id:"rf4", code:"RF.4", title:"Construction & Shelter", quals:"Builders, carpenters, masons, architects, surveyors, plumbers, electricians (building)",
+   blurb:"Safe, dry, warm shelter first, then the clinic, school, workshop, and storage that a community needs.",
+   ref:[
+    {h:"Mission", p:"Get everyone under a safe, dry, ventilated roof, then build the permanent structures the other fields depend on."},
+    {h:"Priorities by phase", cols:["When","Focus"], rows:[
+      ["First 30 days","Check buildings before anyone enters them. Weatherproof the best ones with tarps. Plan about 3.5 square meters of covered space per person. Ventilation and fire safety."],
+      ["First year","Use salvaged lumber, metal, and block. Build clinic space, storage, latrines, and workshops. Learn local earth building: adobe, rammed earth, and compressed earth block."],
+      ["Years 2 to 5","Make lime, brick, and tile. Build durable foundations, drainage, and roofs. Add masonry and timber framing."],
+      ["Long term","Cement and concrete, steel framing, water and sewer lines, and building codes based on loads and spans."]
+    ]},
+    {h:"Core knowledge", list:[
+      "Every building needs a load path: roof to walls to foundation to ground.",
+      "Keep water out. A good roof, overhangs, a raised foundation, and drainage matter more than the walls.",
+      "Never run a stove, charcoal, or generator in a closed shelter. Carbon monoxide kills without warning.",
+      "Do not enter a damaged building without an assessment. Look for sagging, cracks, and leaning walls.",
+      "Trenches 5 feet (1.5 m) deep or more need shoring or a sloped side before anyone goes in.",
+      "Use lime mortar for earth and soft masonry. Quicklime burns skin and eyes."
+    ]},
+    {h:"Skills to train now", list:[
+      "Framing, masonry, roofing, and basic concrete work.",
+      "Reading plans, surveying, and estimating materials.",
+      "Licensed plumbing and electrical work, so you know safe practice."
+    ]},
+    {h:"Bring and keep ready", list:[
+      "Hammer, hand saw, level, tape measure, chalk line, square, and a drill with spare batteries or a brace and bit.",
+      "Nails, screws, tarps, rope, and work gloves.",
+      "A building reference and any plans you have for small buildings."
+    ]},
+    {h:"Reference library", list:[
+      "Practical Action technical briefs on construction and sustainable building materials.",
+      "Open Source Ecology designs for a compressed earth block press and other building machines. Not every machine is finished, so test before you rely on it.",
+      "A Community Guide to Environmental Health (Hesperian).",
+      "Nuclear War Survival Skills, for expedient shelters."
+    ]},
+    {h:"Works with", p:"RF.2 latrines and cisterns, RF.5 tools and sawmills, RF.6 wiring, RF.8 lime, brick, and glass."}
+   ],
+   cards:[
+    ["How much covered space per person do you plan for?","About 3.5 square meters."],
+    ["What is a load path?","The route weight takes from the roof through the walls and foundation into the ground."],
+    ["What matters more than the walls for a lasting building?","Keeping water out: roof, overhangs, raised foundation, and drainage."],
+    ["Why never run a stove or generator in a closed shelter?","Carbon monoxide kills without warning."],
+    ["What do you check before entering a damaged building?","Sagging, cracks, and leaning walls."],
+    ["How deep must a trench be before it needs shoring or a sloped side?","5 feet (1.5 meters)."],
+    ["What is compressed earth block?","A block pressed from damp soil, often with a little lime or cement, used for walls."],
+    ["Why use lime mortar with earth and soft masonry?","It is flexible and compatible with them."],
+    ["What is the danger of quicklime?","It burns skin and eyes."],
+    ["Name three earth building methods.","Adobe, rammed earth, and compressed earth block."],
+    ["Why raise a foundation off the ground?","To keep damp and floodwater away from the walls."]
+   ]},
+
+ { id:"rf5", code:"RF.5", title:"Engineering & Mechanics", quals:"Mechanical, civil, industrial and automotive engineers, machinists, welders, mechanics, farm and diesel techs",
+   blurb:"Keep machines running, build tools, and rebuild the ability to make parts. The machine shop is the heart of restarting industry.",
+   ref:[
+    {h:"Mission", p:"Repair first, make second. Keep every working machine, vehicle, and pump alive, and build a workshop that can make the parts that wear out."},
+    {h:"Priorities by phase", cols:["When","Focus"], rows:[
+      ["First 30 days","Inventory vehicles, generators, pumps, and tools. Protect fuel and batteries. Collect fasteners, belts, hoses, bearings, and hand tools."],
+      ["First year","Set up a workshop: bench, vise, drill press, grinder, and welder. Learn to repair engines and pumps. Make simple parts by hand."],
+      ["Years 2 to 5","A lathe is the machine that makes machines. Cast and machine gears, shafts, and bushings. Build waterwheels, pumps, and presses."],
+      ["Long term","Precision measurement, standard threads and fits, hydraulics, a foundry and forge, and eventually repeatable manufacturing."]
+    ]},
+    {h:"Core knowledge", list:[
+      "Simple machines (lever, wheel, inclined plane, pulley, screw) are the basis of all machines.",
+      "Standard threads and fasteners make parts interchangeable, so keep every fastener and sort it.",
+      "Lubrication and cooling prevent most wear. Check oil and grease before running anything.",
+      "Welding gives off fumes. Weld outdoors or with ventilation, wear eye protection, and never weld on a container that held fuel or chemicals. Galvanized metal fumes cause metal fume fever.",
+      "Fuel: gasoline goes stale in months without treatment, while diesel stores longer. Keep fuel in approved containers away from buildings.",
+      "Measure twice. Calipers and a micrometer are worth more than a big machine you cannot control."
+    ]},
+    {h:"Skills to train now", list:[
+      "Welding (stick, MIG), basic machining on a lathe and mill, and hand tool use.",
+      "Diesel and gasoline engine repair, small engines, and hydraulics.",
+      "Reading engineering drawings and doing basic strength and load calculations."
+    ]},
+    {h:"Bring and keep ready", list:[
+      "Wrench and socket sets, pliers, files, hacksaw, hammers, a multimeter, calipers, and a tap and die set.",
+      "Spare parts for the vehicles and generators you rely on: filters, belts, hoses, and fuses.",
+      "A machinist's reference (such as Machinery's Handbook) and repair manuals for your vehicles."
+    ]},
+    {h:"Reference library", list:[
+      "US Army TC 9-524, Fundamentals of Machine Tools, a public training manual on lathes, mills, and drills.",
+      "Open Source Ecology's Global Village Construction Set, a set of open designs for 50 machines. It is not all finished, so treat it as a starting library.",
+      "The Knowledge by Lewis Dartnell, for how to rebuild key technologies."
+    ]},
+    {h:"Works with", p:"RF.4 sawmills and block presses, RF.6 generators and wiring, RF.8 metals, RF.3 farm tools."}
+   ],
+   cards:[
+    ["What is the machine that makes other machines?","The lathe."],
+    ["What are the five simple machines?","Lever, wheel and axle, inclined plane, pulley, and screw."],
+    ["Why standardize and sort fasteners?","So parts are interchangeable and repairs are possible."],
+    ["What prevents most mechanical wear?","Lubrication and cooling."],
+    ["What must you never weld on?","A container that held fuel or chemicals."],
+    ["What do galvanized metal fumes cause?","Metal fume fever."],
+    ["Which fuel stores longer, gasoline or diesel?","Diesel."],
+    ["What do you do first when starting a machine?","Check oil, grease, and guards."],
+    ["Which measuring tools should every workshop have?","Calipers and a micrometer."],
+    ["What do you do first: repair or make new?","Repair. Make new only when you cannot repair."],
+    ["Where do you weld?","Outdoors or with good ventilation, with eye protection."]
+   ]},
+
+ { id:"rf6", code:"RF.6", title:"Energy & Electrical Power", quals:"Electricians, linemen, power-plant and solar technicians, electrical engineers, HVAC",
+   blurb:"Reliable power for pumps, refrigeration, radios, light, and the workshop. Start small, protect what matters, and build up.",
+   ref:[
+    {h:"Mission", p:"Keep the critical loads running: water pumps, medical refrigeration, radios, lights, and the workshop. Then add generation that can be maintained locally."},
+    {h:"Priorities by phase", cols:["When","Focus"], rows:[
+      ["First 30 days","List critical loads and cut waste. Set up solar panels, a charge controller, and batteries for radios, lights, and the medical refrigerator. Store fuel safely."],
+      ["First year","Add small wind, micro-hydro, or biogas where the resource is. Run wiring safely. Teach everyone electrical safety."],
+      ["Years 2 to 5","Rebuild batteries, rewind motors and generators, and run a small local grid for the most important buildings."],
+      ["Long term","Larger hydro and wind, reliable storage, and repair of the equipment you cannot yet make."]
+    ]},
+    {h:"Core knowledge", list:[
+      "Ohm's law: volts = amps times ohms. Power in watts = volts times amps.",
+      "Energy in watt-hours = watts times hours. Battery watt-hours = amp-hours times volts.",
+      "Size solar by daily watt-hours needed, divided by the hours of full sun, with a margin for losses.",
+      "Use the right wire gauge, and fuse or breaker every circuit close to the source.",
+      "Never connect a generator to building wiring without a transfer switch. Power can flow back and kill line workers.",
+      "Run generators outdoors, at least 20 feet from doors and windows. Carbon monoxide kills.",
+      "Treat every wire as live until you test it. Lock out and tag the switch."
+    ]},
+    {h:"Skills to train now", list:[
+      "Licensed electrician training, so you know the code and safe practice.",
+      "Solar and battery system installation, and generator maintenance.",
+      "Reading a meter and finding faults with a multimeter."
+    ]},
+    {h:"Bring and keep ready", list:[
+      "Multimeter, wire strippers, crimpers, screwdrivers, electrical tape, and a non-contact voltage tester.",
+      "A small solar kit: panels, charge controller, battery, and inverter, plus 12 V lights.",
+      "Fuses, wire, connectors, and a fuel-safe generator if you have one."
+    ]},
+    {h:"Reference library", list:[
+      "Practical Action technical briefs on energy: batteries, biogas, biomass, wind, solar thermal, and solar water heating.",
+      "The Knowledge by Lewis Dartnell, for the principles of power generation and storage.",
+      "Your local electrical code and a basic electronics text."
+    ]},
+    {h:"Works with", p:"RF.2 pumping, RF.1 cold chain, RF.7 radios and computers, RF.5 generators and motors."}
+   ],
+   cards:[
+    ["What is Ohm's law?","Volts equal amps times ohms."],
+    ["What is the formula for power?","Watts equal volts times amps."],
+    ["How do you find energy in watt-hours?","Watts times hours."],
+    ["How do you find battery watt-hours?","Amp-hours times volts."],
+    ["Why use a transfer switch with a generator?","To stop power flowing back into the grid and killing line workers."],
+    ["How far from doors and windows must a generator run?","At least 20 feet, outdoors."],
+    ["What do you do before touching a wire?","Test it. Treat every wire as live until you do."],
+    ["Where do you place a fuse or breaker?","Close to the power source."],
+    ["Why list critical loads first?","So limited power goes to what matters most."],
+    ["Which loads come first in a power plan?","Water pumps, medical refrigeration, radios, lights, and the workshop."],
+    ["How do you size solar panels?","Daily watt-hours needed divided by hours of full sun, plus a margin for losses."]
+   ]},
+
+ { id:"rf7", code:"RF.7", title:"Electronics, Communications & Computing", quals:"Radio operators, IT and network staff, electrical technicians, programmers, data and library staff",
+   blurb:"Keep long-range communication, keep electronics repairable, and keep the world's knowledge available offline.",
+   ref:[
+    {h:"Mission", p:"Keep a working communications network, keep computers and radios repairable, and make sure the knowledge saved on them survives."},
+    {h:"Priorities by phase", cols:["When","Focus"], rows:[
+      ["First 30 days","Set up radio contact on a PACE plan (SG.2). Power radios from solar. Keep a log of every message. Load offline libraries on a laptop or a small server."],
+      ["First year","Link communities by licensed amateur radio, short-range handhelds, and local mesh. Repair what breaks. Build a stock of common spare parts."],
+      ["Years 2 to 5","Keep a few computers alive for records and design work. Print a paper copy of the most important data. Train young operators."],
+      ["Long term","Rebuild electronics repair, wire and radio networks, and eventually circuit manufacturing."]
+    ]},
+    {h:"Core knowledge", list:[
+      "VHF and UHF handhelds reach a few miles. High-frequency (HF) radio reaches across regions and the world when conditions allow.",
+      "In the US, an amateur radio license is needed to operate. The Technician exam has 35 questions and covers VHF and UHF. General class adds long-distance HF.",
+      "A half-wave dipole antenna is about 468 divided by the frequency in MHz, in feet, in total length.",
+      "Wavelength in meters is about 300 divided by the frequency in MHz.",
+      "Radio security: keep messages short, use call signs, and never say names, plans, or locations in the clear (SG.2).",
+      "Back up data in three places. Spinning drives and flash storage both fail, so power them on from time to time and print what you cannot afford to lose.",
+      "A Raspberry Pi with the Kiwix reader can serve a whole library to phones over a local Wi-Fi hotspot, with no internet."
+    ]},
+    {h:"Skills to train now", list:[
+      "Get an amateur radio license (Technician, then General).",
+      "Soldering, reading a schematic, and basic component-level repair.",
+      "Setting up a local network and an offline server."
+    ]},
+    {h:"Bring and keep ready", list:[
+      "Handheld radios, spare batteries, a wire antenna and coax, and a solar charger.",
+      "Soldering iron, multimeter, and common spare parts.",
+      "A laptop or small server, external drives, and an e-reader loaded with your library."
+    ]},
+    {h:"Reference library", list:[
+      "ARRL Ham Radio License Manual and the ARRL Handbook.",
+      "Kiwix offline reader and its content library.",
+      "Project Gutenberg offline catalogs, and manuals saved from the Internet Archive."
+    ]},
+    {h:"Works with", p:"RF.6 power, RF.9 libraries and teaching, RF.11 logistics and reports, and the radio standards in SG.1 to SG.3."}
+   ],
+   cards:[
+    ["Roughly how far do VHF and UHF handhelds reach?","A few miles, depending on terrain."],
+    ["Which radio band reaches across regions and the world?","High frequency (HF)."],
+    ["How many questions are on the Technician amateur radio exam?","35."],
+    ["Which license class adds long-distance HF privileges?","General."],
+    ["What is the length of a half-wave dipole in feet?","About 468 divided by the frequency in MHz."],
+    ["How do you find wavelength in meters?","About 300 divided by the frequency in MHz."],
+    ["How many copies of important data should you keep?","At least three, in different places."],
+    ["Why print the most important data?","Drives and flash storage fail."],
+    ["What can a Raspberry Pi with Kiwix do?","Serve an offline library to phones over a local Wi-Fi hotspot."],
+    ["What should never be said on the radio in the clear?","Names, plans, and locations."],
+    ["What is PACE?","Primary, Alternate, Contingency, Emergency communication plan."]
+   ]},
+
+ { id:"rf8", code:"RF.8", title:"Chemistry, Materials & Manufacturing", quals:"Chemists, chemical and materials engineers, lab techs, potters, glassmakers, tanners, textile workers, paper makers",
+   blurb:"Make the basic materials of civilization from what is around you: soap, lime, ceramics, glass, paper, leather, cloth, charcoal, and metal.",
+   ref:[
+    {h:"Mission", p:"Find and safely store existing chemicals, then learn to make the everyday materials that every other field needs."},
+    {h:"Priorities by phase", cols:["When","Focus"], rows:[
+      ["First 30 days","Find and label chemicals in schools, hospitals, water plants, and stores. Store them safely. Make charcoal and wood ash."],
+      ["First year","Soap from fat and lye, whitewash, leather and cloth repair, rope, and simple ceramics and bricks."],
+      ["Years 2 to 5","Lime (limestone burned and slaked), tile, glass, paper, and iron from a small furnace."],
+      ["Long term","Better metals, standard materials, and a working chemistry lab."]
+    ]},
+    {h:"Core knowledge", list:[
+      "Wear eye protection and gloves. Lye (made by leaching wood ash) and quicklime are caustic.",
+      "Never mix bleach with ammonia or acids. Never store chemicals in food containers or leave them unlabeled.",
+      "Soap is made by reacting fat with lye.",
+      "Lime is made by burning limestone to quicklime and then slaking it with water. It is used for mortar, plaster, whitewash, and sanitation.",
+      "Glass is made from sand, soda ash, and lime, and needs high heat.",
+      "Charcoal is made by heating wood with little air. It is a key fuel for metals.",
+      "Work outdoors or with good ventilation. Keep fires and chemicals apart."
+    ]},
+    {h:"Skills to train now", list:[
+      "Lab safety and chemical handling, and reading safety data sheets.",
+      "Pottery and kiln firing, soap making, and basic metalworking.",
+      "Textile skills: spinning, weaving, sewing, and tanning."
+    ]},
+    {h:"Bring and keep ready", list:[
+      "Safety goggles, gloves, and a respirator, plus a fire extinguisher.",
+      "A scale, pH strips, thermometer, graduated cylinders, and labeled containers.",
+      "A chemistry reference and your own lab notes."
+    ]},
+    {h:"Reference library", list:[
+      "The Knowledge by Lewis Dartnell, which covers materials, chemistry, and manufacturing from scratch.",
+      "Practical Action technical briefs on small-scale manufacturing and food processing.",
+      "Old technical books on Project Gutenberg and the Internet Archive."
+    ]},
+    {h:"Works with", p:"RF.1 soap and disinfectants, RF.4 lime and brick, RF.5 metals and casting, RF.3 tanning and preservation."}
+   ],
+   cards:[
+    ["How is soap made?","By reacting fat with lye."],
+    ["Where does lye come from without a store?","Leaching water through wood ash."],
+    ["How is lime made?","Burn limestone to quicklime, then slake it with water."],
+    ["What is lime used for?","Mortar, plaster, whitewash, and sanitation."],
+    ["What is glass made from?","Sand, soda ash, and lime, melted at high heat."],
+    ["How is charcoal made?","By heating wood with very little air."],
+    ["What must you never mix with bleach?","Ammonia or acids."],
+    ["Why label every container?","To prevent mistakes and accidental poisoning."],
+    ["Why wear eye protection with lye and quicklime?","Both are caustic and burn eyes and skin."],
+    ["What is the first chemical task in a collapse?","Find, label, and safely store existing chemicals."]
+   ]},
+
+ { id:"rf9", code:"RF.9", title:"Science, Education & Knowledge Preservation", quals:"Teachers, professors, librarians, archivists, scientists, researchers, students",
+   blurb:"No knowledge is lost, and the next generation can read, count, think, and build. Teachers and librarians keep civilization going.",
+   ref:[
+    {h:"Mission", p:"Make sure no skill or fact dies with one person. Teach every child to read and calculate, train adults for the work that is needed, and keep a copy of the knowledge in many places."},
+    {h:"Priorities by phase", cols:["When","Focus"], rows:[
+      ["First 30 days","Skills census: who knows what. Pair experts with apprentices. Start copying the most vital references."],
+      ["First year","Open a school: reading, writing, and arithmetic for children, plus short trade courses for adults. Build an offline library."],
+      ["Years 2 to 5","Hand-printed or hand-copied textbooks, laboratories, a calendar, standard weights and measures, and written records."],
+      ["Long term","Higher education by apprenticeship and teaching texts, research, and a large archive."]
+    ]},
+    {h:"Core knowledge", list:[
+      "Knowledge is spread across many people, so no single person holds it all. Find the experts, write down what they know, and pair each with a learner.",
+      "Teach by doing. Participatory methods, such as in Helping Health Workers Learn (Hesperian), work for adults and children.",
+      "Literacy comes first. A reader can learn anything that is written down.",
+      "Paper lasts if kept cool, dry, and dark. Copy the most important texts by hand if you must.",
+      "Keep offline libraries: Wikipedia and other collections on the Kiwix reader, Project Gutenberg books, and manuals saved from the Internet Archive.",
+      "Use the scientific method: ask a question, test it, record the results, and share them."
+    ]},
+    {h:"Skills to train now", list:[
+      "Lesson planning, literacy and math instruction, and teaching adults.",
+      "Library and archive handling, and how to scan and copy documents.",
+      "Setting up an offline server and keeping backups (RF.7)."
+    ]},
+    {h:"Bring and keep ready", list:[
+      "Paper, pencils, pens, and notebooks.",
+      "Textbooks and reference books in print, especially for math, science, reading, and trades.",
+      "A drive loaded with your library, an e-reader, and a solar charger."
+    ]},
+    {h:"Reference library", list:[
+      "Kiwix library of offline collections.",
+      "Project Gutenberg, the Internet Archive, and the Long Now Foundation's Manual for Civilization book list.",
+      "Helping Health Workers Learn (Hesperian), for teaching methods.",
+      "The Knowledge by Lewis Dartnell."
+    ]},
+    {h:"Works with", p:"RF.1 health training, RF.7 offline servers, RF.10 culture and illustrated teaching, RF.11 records."}
+   ],
+   cards:[
+    ["Why take a skills census?","Knowledge is spread across many people, and you must know who has what."],
+    ["What comes first in education?","Literacy."],
+    ["What is the best way to teach adults a trade?","Show it, then let them do it, with feedback."],
+    ["How do you keep paper from decaying?","Keep it cool, dry, and dark."],
+    ["What can the Kiwix reader hold?","Wikipedia and many other collections for offline use."],
+    ["What is Project Gutenberg?","A free library of public-domain books."],
+    ["What is the Long Now Manual for Civilization?","A planned library of about 3,500 books chosen to sustain or rebuild civilization."],
+    ["Why pair each expert with an apprentice?","So the skill survives if the expert is lost."],
+    ["What are the steps of the scientific method?","Ask a question, test it, record results, and share them."],
+    ["Why use participatory teaching?","People learn and remember more when they take part."]
+   ]},
+
+ { id:"rf10", code:"RF.10", title:"Arts, Music & Culture", quals:"Musicians, artists, writers, designers, illustrators, photographers, actors, craftspeople",
+   blurb:"Keep morale, memory, and identity alive. The arts also carry knowledge: a clear drawing teaches faster than a page of words.",
+   ref:[
+    {h:"Mission", p:"A community that only survives is fragile. Music, stories, art, and shared celebrations keep people together, give them hope, and carry knowledge from one generation to the next."},
+    {h:"Priorities by phase", cols:["When","Focus"], rows:[
+      ["First 30 days","Gather people for music, storytelling, and shared meals. Keep a daily routine. Write down who people are and where they came from."],
+      ["First year","Teach and perform. Repair instruments. Make maps, signs, and clear illustrated instructions for the other fields. Record oral histories."],
+      ["Years 2 to 5","Make paper, ink, and pigments. Print or copy books. Run festivals and a school of the arts. Build a craft economy."],
+      ["Long term","Preserve languages, music, and literature. Create new work that reflects the new community."]
+    ]},
+    {h:"Core knowledge", list:[
+      "Illustrations make instructions clear for people who read slowly or speak another language. Good health manuals rely on drawings.",
+      "Music is memory. Songs help people remember lists, steps, and history, and they hold a group together.",
+      "Keep instruments playable: spare strings, reeds, pads, and a small repair kit.",
+      "Maps, signs, and labels are design work, and they save lives when they are clear.",
+      "Write down stories and songs. What is not recorded is lost when the person who knows it dies.",
+      "Make time for rest and celebration. Morale is a real resource."
+    ]},
+    {h:"Skills to train now", list:[
+      "Teaching your art to others, and group performance.",
+      "Technical illustration, lettering, mapmaking, and bookbinding.",
+      "Instrument repair, printmaking, and sheet music copying."
+    ]},
+    {h:"Bring and keep ready", list:[
+      "Your instrument, spare strings or reeds, and a repair kit.",
+      "Sketchbooks, pencils, charcoal, pens, and ink, plus printed sheet music or lyrics you need.",
+      "A way to record: a camera or recorder with batteries, and paper notebooks as a backup."
+    ]},
+    {h:"Reference library", list:[
+      "Hesperian health guides, as models of clear illustrated teaching.",
+      "Project Gutenberg and the Internet Archive for public-domain books, music, and art.",
+      "Your own collection of sheet music, poems, and stories, copied on paper."
+    ]},
+    {h:"Works with", p:"RF.9 teaching and libraries, RF.1 mental health and morale, RF.4 building design, RF.11 community life."}
+   ],
+   cards:[
+    ["Why do illustrations matter in instruction?","They teach people who read slowly or speak another language."],
+    ["Why does music help a community?","It holds the group together and helps people remember."],
+    ["Why record oral histories?","What is not recorded is lost when the person who knows it dies."],
+    ["What should every musician keep for their instrument?","Spare strings or reeds and a small repair kit."],
+    ["Why are clear maps and signs important?","They prevent mistakes and save lives."],
+    ["Why make time for rest and celebration?","Morale is a real resource."],
+    ["How can artists help other fields?","With clear illustrations, maps, signs, and teaching materials."],
+    ["What do you use for a backup of recordings?","Paper notebooks and copies."]
+   ]},
+
+ { id:"rf11", code:"RF.11", title:"Leadership, Law & Logistics", quals:"Managers, administrators, lawyers, accountants, supply and logistics staff, emergency managers, community leaders",
+   blurb:"Organize people, supplies, and fair rules so every other field can do its work. Use the same tools emergency managers use today.",
+   ref:[
+    {h:"Mission", p:"Turn a crowd into a working community: a clear chain of command, honest records, fair distribution, simple fair rules, and trade with neighbors. RHODES ISLAND works lawfully, with civil authority where it exists, and only as a backup plan."},
+    {h:"Priorities by phase", cols:["When","Focus"], rows:[
+      ["First 30 days","Roll call and a registry of people and skills. Set up a command structure. Count all supplies. Ration fairly and in the open. Keep a log of every decision."],
+      ["First year","Divide work among the fields. Set simple written rules and a fair way to settle disputes. Make contact and trade with neighboring groups."],
+      ["Years 2 to 5","Standard weights and measures, a common currency or barter standard, taxes or shared contributions, schools, and courts."],
+      ["Long term","Lasting institutions: law, records, public works, and fair government."]
+    ]},
+    {h:"Core knowledge", list:[
+      "The Incident Command System (ICS) has five functions: command, operations, planning, logistics, and finance and administration.",
+      "Keep one supervisor to about 3 to 7 people, with 5 the best.",
+      "Humanitarian principles: humanity, impartiality, neutrality, and independence. The Sphere Handbook includes a charter, protection principles, and core standards.",
+      "Use first in, first out, and first expired, first out for food and medicine, and track expiry dates.",
+      "Keep inventory in writing. If it is not written down, it will be lost or disputed.",
+      "Fair rules, applied the same to everyone, hold a community together. Give people a way to be heard and to appeal.",
+      "Report with SITREP (SG.3) and give clear orders (SG.7)."
+    ]},
+    {h:"Skills to train now", list:[
+      "FEMA Incident Command System and NIMS courses (IS-100 and IS-700) and Community Emergency Response Team training.",
+      "Inventory and supply management, bookkeeping, and simple contracts.",
+      "Conflict resolution and mediation, and leading meetings."
+    ]},
+    {h:"Bring and keep ready", list:[
+      "Notebooks, ledgers, pencils, and a clipboard with forms for rosters, inventory, and a daily log.",
+      "A printed copy of the local laws and any contracts you rely on.",
+      "A small clock or watch, and a map of your area."
+    ]},
+    {h:"Reference library", list:[
+      "FEMA courses and CERT materials.",
+      "The Sphere Handbook.",
+      "Your own state emergency plans, and the RHODES ISLAND notes in this app."
+    ]},
+    {h:"Works with", p:"Every field. RF.1 to RF.10 each need fair rations, records, and clear decisions."}
+   ],
+   cards:[
+    ["What are the five ICS functions?","Command, operations, planning, logistics, and finance and administration."],
+    ["What is the best span of control?","About 5, and between 3 and 7 people."],
+    ["What are the four humanitarian principles?","Humanity, impartiality, neutrality, and independence."],
+    ["What does FIFO mean for supplies?","First in, first out."],
+    ["What does FEFO mean?","First expired, first out."],
+    ["Why keep a written inventory?","Unwritten supplies get lost or disputed."],
+    ["Why ration openly and fairly?","It builds trust and stops fights over supplies."],
+    ["Which free FEMA courses teach incident command?","IS-100 and IS-700."],
+    ["Why have a way to appeal a decision?","People accept fair rules when they can be heard."],
+    ["What does RHODES ISLAND say about civil authority?","It works lawfully, with civil authority where it exists, as a backup plan only."]
+   ]}
+];
+const RFDECKS = RFIELDS.map(f => ({ id:f.id, code:f.code, title:f.title, quals:f.quals, blurb:f.blurb, ref:f.ref, cards:f.cards }));
+
+/* ---- generators for RF decks ---- */
+const numfmt = n => n.toLocaleString("en-US");
+const mkw = (right, cands, fmt) => uniq(cands.map(fmt), fmt(right), 3);
+GEN.rf2 = [
+  () => { const p = rnd(4, 60) * 10, r = p * 15; return { q:`${numfmt(p)} people need water at the Sphere planning minimum. How many liters per day?`, a:numfmt(r) + " liters", w:mkw(r, [p * 20, p * 10, p * 7.5, p * 5, r + p], v => numfmt(v) + " liters") }; },
+  () => { const p = rnd(5, 40) * 10 + rnd(1, 9), r = Math.ceil(p / 20); return { q:`How many toilets do you need for ${p} people at 20 people per toilet?`, a:String(r), w:uniq([Math.ceil(p / 10), Math.ceil(p / 50), r + 1, r + 2, Math.max(1, r - 1)].map(String), String(r), 3) }; },
+  () => { const p = rnd(4, 40) * 100, r = Math.ceil(p / 500); return { q:`How many hand pumps for ${numfmt(p)} people at about 500 people per pump?`, a:String(r), w:uniq([Math.ceil(p / 250), Math.ceil(p / 100), r + 1, r + 2, Math.max(1, r - 1)].map(String), String(r), 3) }; },
+  () => { const p = rnd(5, 80) * 10, r = p * 250 / 1000; return { q:`${p} people need soap at about 250 grams per person per month. How many kilograms per month?`, a:r + " kg", w:mkw(r, [r * 2, r / 2, r + 10, r * 10, r + 5], v => v + " kg") }; }
+];
+GEN.rf3 = [
+  () => { const n = pick([10, 20]), s = rnd(2, n - 1); const r = s / n * 100; return { q:`${s} of ${n} seeds sprouted. What is the germination rate?`, a:r + " percent", w:mkw(r, [r + 10, r - 10, r + 20, 100 - r, r / 2], v => v + " percent") }; },
+  () => { const p = rnd(3, 60) * 10, r = p * 2100; return { q:`${p} people need about 2,100 kilocalories each per day. How many kilocalories per day in total?`, a:numfmt(r), w:mkw(r, [p * 2000, p * 2500, p * 1500, r + 10000, r / 2], numfmt) }; }
+];
+GEN.rf4 = [
+  () => { const p = rnd(4, 80), r = p * 3.5; return { q:`How much covered space for ${p} people at 3.5 square meters each?`, a:r + " square meters", w:mkw(r, [p * 4.5, p * 3, p * 2, p * 5, r + 10], v => v + " square meters") }; },
+  () => { const f = pick([4, 5, 6, 8, 10]); const right = f >= 5 ? "Yes. Shore it or slope the sides first." : "Not by that rule alone, but check the soil and keep tools out of the trench."; return { q:`A trench is ${f} feet deep. Does the 5-foot rule apply?`, a:right, w:["Yes. Shore it or slope the sides first.","Not by that rule alone, but check the soil and keep tools out of the trench.","No. Only trenches over 20 feet need protection.","Only if it is raining."].filter(x => x !== right).slice(0, 3) }; }
+];
+GEN.rf6 = [
+  () => { const V = pick([12, 24, 48, 120]), I = rnd(1, 20), r = V * I; return { q:`A ${V} V device draws ${I} A. How many watts is that?`, a:r + " W", w:mkw(r, [V + I, r / 2, r * 2, V * I + 10, Math.round(r / 10)], v => v + " W") }; },
+  () => { const V = pick([12, 24, 120]), n = rnd(2, 12), P = V * n, r = n; return { q:`A ${P} W load runs on ${V} V. How many amps does it draw?`, a:r + " A", w:mkw(r, [r + 2, r * 2, r + 5, r * 3, Math.max(1, r - 1)], v => v + " A") }; },
+  () => { const W = pick([10, 20, 40, 60, 100]), h = rnd(2, 12), r = W * h; return { q:`A ${W} W light runs ${h} hours. How many watt-hours?`, a:r + " Wh", w:mkw(r, [W + h, r * 2, r / 2, r + 100, r - 20], v => v + " Wh") }; },
+  () => { const V = pick([12, 24]), Ah = pick([50, 100, 200]), L = pick([20, 30, 40, 60]); const Wh = V * Ah, r = Wh / L; const fm = v => (Math.round(v * 10) / 10) + " hours"; return { q:`A ${V} V, ${Ah} Ah battery runs a ${L} W load. About how many hours?`, a:fm(r), w:uniq([r * 2, r / 2, Ah / L, r + 10, r * 3].map(fm), fm(r), 3) }; }
+];
+GEN.rf7 = [
+  () => { const f = pick([3.6, 7.1, 14.2, 21.3, 28.4]); const r = Math.round(468 / f * 10) / 10; const fm = v => (Math.round(v * 10) / 10) + " feet"; return { q:`About how long is a half-wave dipole for ${f} MHz?`, a:fm(r), w:uniq([r * 2, r / 2, 234 / f, 300 / f, r + 20].map(fm), fm(r), 3) }; },
+  () => { const f = pick([50, 100, 146, 150, 300, 440]); const r = Math.round(300 / f * 100) / 100; const fm = v => (Math.round(v * 100) / 100) + " meters"; return { q:`About what is the wavelength of ${f} MHz?`, a:fm(r), w:uniq([r * 2, r / 2, f / 300, r + 1, r * 10].map(fm), fm(r), 3) }; }
+];
+/* ============ END RF ============ */
+
+/* ============ CEF RAIDERS SITE ============ */
+const CEF_ORG = [
+  ["Fire team","4","The basic element. The same four-person team that trains under the N-9 movement and signal standards (SG.6)."],
+  ["Element","8","Two fire teams under one element leader."],
+  ["Team","Up to 14","Two elements plus the specialists below. Modeled on the Marine Raider team of 14."],
+  ["Troop","4 teams","Four teams under a troop commander and a senior team chief."],
+  ["Group","Several troops","Formed only as people become available. The CEF is small now and grows when the contingency is activated."]
+];
+const CEF_ROLES = [
+  ["Team Leader","Plans the mission, makes decisions, and reports. Responsible for the team's lives and for the mission (NQ.L1, NQ.L2)."],
+  ["Team Chief","The most experienced operator. Sets and enforces standards, trains the team, and advises the leader."],
+  ["Element Leaders (2)","Each leads a fire team of 4 and keeps control of movement and sectors (NQ.M1, NQ.M3)."],
+  ["Rescue Operators","The core of each element: security, movement, entry, and clearing with strict discrimination of targets (NQ.M2, NQ.T1)."],
+  ["Breacher","Gets the team through doors, locks, and barriers quickly and safely, with the right tool and the right plan."],
+  ["Overwatch Marksman","Watches from a position of advantage, gives early warning, and provides precision fire only on a positively identified threat (NQ.S.A)."],
+  ["Medics (2)","Lead casualty care and extraction. Run MARCHE and prepare the 9-line (NQ.F7, SG.1, SG.4, RF.1)."],
+  ["Communications","Keeps the PACE plan working and sends clear, short reports (NQ.R1, NQ.R2, RF.7)."],
+  ["Reconnaissance and Intelligence","Plans routes, observes, keeps the observation log, and builds the picture of the area (NQ.N1, NQ.N2)."],
+  ["Driver and Logistics","Moves people and supplies, keeps vehicles running, and tracks fuel, water, and ammunition (RF.5, RF.11)."],
+  ["Attached Specialists","Drawn from all branches of RHODES ISLAND when the mission needs them: engineers, water, power, medicine, and communications (RF.1 to RF.7)."]
+];
+const CEF_STAGES = [
+  ["Stage 1: Screening","Before assessment","Records, references, a medical clearance, and an interview. The candidate must already hold every N-9 qualification (NQ.S, NQ.F, NQ.P, NQ.N, NQ.M, NQ.R, NQ.L, NQ.T), including the HRT physical extras and NQ.S.A."],
+  ["Stage 2: Assessment","About 4 weeks (CEF standard)","Week 1: physical and orientation (runs, rucks, swim, calisthenics). Week 2: land navigation and patrolling under load. Week 3: team events, casualty carries, and leadership in turns. Week 4: decision exercises, a tabletop plan, and an interview board (NQ.T2)."],
+  ["Stage 3: Selection board","End of assessment","Cadre review every candidate's scores, peer reports, and conduct. Finishing assessment does not guarantee selection. The board picks people it will trust with lives."],
+  ["Stage 4: Raider Course","16 weeks","Selected candidates enter the CEF Raider Course. They can be removed for safety, conduct, or failing a pass standard."]
+];
+const CEF_ATTR = [
+  "Character: honest, humble, and reliable when no one is watching.",
+  "Judgment: makes sound decisions when tired, hungry, and under pressure.",
+  "Teamwork: helps others and puts the team first. Picks up the weakest link.",
+  "Resilience: keeps going, and knows the difference between hard and unsafe.",
+  "Learning: takes feedback, fixes mistakes, and does not repeat them.",
+  "Physical fitness: meets the NQ.P1 and NQ.P2 standards, including the HRT extras."
+];
+const CEF_SAFE = [
+  "Medical staff and a lifeguard are present for every physical and water event. A safety vehicle follows every run and ruck.",
+  "Medical clearance before any event. Candidates are screened again after heat, cold, or injury.",
+  "Everyone works in pairs. No one rucks, runs, or swims alone.",
+  "Water, food, and rest are provided on a published schedule. Selection tests judgment and resilience, not cruelty. Hazing is never allowed.",
+  "A candidate may stop at any time for safety. Cadre may stop any candidate at any time for safety.",
+  "All force-on-force events use simulation or training weapons. Live fire happens only on a certified range with a range safety officer."
+];
+const CEF_PIPE = [
+ { id:"cp1", code:"CP.1", title:"Basic Skills", when:"Weeks 1 to 3", goal:"Make every candidate safe, fit, and fluent in the fundamentals before any tactics.",
+   lessons:[
+    ["Patrolling and movement","Warning order, preparation, movement formations, and halts in the open (SG.6). Day and night navigation (SG.5)."],
+    ["Tactical casualty care","Run MARCHE and a casualty scenario from care under fire through evacuation (SG.4, SG.1)."],
+    ["Radio and reports","PACE, call format, MIST, SALUTE, SITREP, and the 9-line, from memory (SG.2, SG.3, CF.4)."],
+    ["Fitness build","Three runs and two rucks a week, built up by no more than 10 percent. Pull-ups, push-ups, and water confidence (SG.10)."]
+   ],
+   exit:["Night land navigation course passed (NQ.N2).","Casualty scenario passed (NQ.F7).","Send reports from memory with no errors (NQ.R2).","Physical gates met (NQ.P1)."] },
+ { id:"cp2", code:"CP.2", title:"Small Unit Tactics", when:"Weeks 4 to 7", goal:"Move and fight as one team, with discipline and clear communication.",
+   lessons:[
+    ["Fire team and element","Bounding and traveling overwatch, sectors, and spacing (NQ.M1). Practice until it is automatic."],
+    ["Reaction to contact","Return fire or take cover, call 'contact', and break contact by pairs to a rally point with a head count (SG.6)."],
+    ["Danger areas and halts","Post security, cross by pairs, and keep all-round observation."],
+    ["Observation posts and security","Set up a post, assign sectors, hand over, and keep a log (CF.4, SG.12)."],
+    ["Planning and rehearsal","Warning order, plan, order, back-brief, and rehearsal (CF.5, SG.7)."]
+   ],
+   exit:["Lead a fire team patrol with a graded order and AAR.","Movement and signals standard met (NQ.M1, NQ.M3).","Command under stress passed (NQ.L2)."] },
+ { id:"cp3", code:"CP.3", title:"Rescue Operations", when:"Weeks 8 to 11", goal:"Rescue people safely: plan, contain, enter, treat, and hand over, with strict control of force.",
+   lessons:[
+    ["The rescue sequence","Intelligence and planning, contain the area, rescue, treat and evacuate, hand over (CF.3)."],
+    ["Entry and clearing","Stack, entry, sectors, and holds, using simulation weapons only (NQ.M2). Safety and muzzle discipline first (SG.9)."],
+    ["Target discrimination","No-shoot targets, positive identification, backstops, and use of force (NQ.T1, SG.8)."],
+    ["Casualty extraction","Care under fire, drags and carries, loading a vehicle, and a 9-line for evacuation (SG.1, SG.4)."],
+    ["Civilians and de-escalation","Speak to frightened or hostile people, control a crowd, and protect noncombatants (SG.8)."]
+   ],
+   exit:["Room entry and clearing passed (NQ.M2).","Use of force and tactical decision passed (NQ.T1, NQ.T2).","Graded rescue scenario with zero safety violations."] },
+ { id:"cp4", code:"CP.4", title:"Reconnaissance & Security", when:"Weeks 12 to 14", goal:"See without being seen, secure what matters, and hand sites over cleanly.",
+   lessons:[
+    ["Reconnaissance","Route, area, and site reconnaissance. Observe, record, and report without being detected (CF.4)."],
+    ["Checkpoints and convoys","Lane layout, searchers and cover team separate, escort spacing, and a plan for a breakdown or contact (SG.12)."],
+    ["Area denial","Close an area to protect people from a hazard or from armed groups, with signs, barriers, and patrols."],
+    ["Site seizure and handover","Take and hold a critical site such as a water plant, clinic, or power station, then hand it to civil authority (RF.2, RF.6, RF.11)."]
+   ],
+   exit:["A written reconnaissance report with sketches and a SALUTE report.","Set up a checkpoint and run it safely.","Plan a site seizure and handover."] },
+ { id:"cp5", code:"CP.5", title:"Final Exercise", when:"Weeks 15 to 16", goal:"Prove the whole course in a multi-day scenario, with leadership rotated among candidates.",
+   lessons:[
+    ["Scenario","Plan, reconnoiter, rescue, secure a site, and evacuate casualties. Every candidate leads at least one phase."],
+    ["After-action review","Everyone speaks. The focus is on actions, not people (SG.7)."],
+    ["Graduation","Cadre and peer review, then the board confirms each Raider."]
+   ],
+   exit:["Lead a phase of the final exercise.","Zero safety violations.","Pass the final board."] }
+];
+const CFDECKS = [
+ { id:"cf1", code:"CF.1", title:"Mission, Role & Rules of Action", quals:"All Raiders",
+   blurb:"Why the CEF exists, what it does, and the rules that decide every use of force.",
+   ref:[
+    {h:"Mission", p:"CEF, the Contingency Expeditionary Force, is the specialized combative force of RHODES ISLAND. It is the primary action force when aggressive action is necessary to save lives."},
+    {h:"Specialties", list:["Forward reconnaissance.","Security and protection.","Area denial.","Rapid seizure of territory, to protect people and critical sites, followed by handover to civil authority."]},
+    {h:"Rules of action", list:[
+      "Save life first. The point of force is to protect people.",
+      "Identify the target. Never shoot at something you have not positively identified.",
+      "Use the least force that will work, and stop when the threat stops.",
+      "Protect noncombatants, and know what is behind your target.",
+      "Treat every captured or surrendering person humanely, and give them medical care.",
+      "Operate lawfully. Hand over to civil authority as soon as it can act.",
+      "Report and review. Every action ends with an after-action review."
+    ]},
+    {h:"Before the contingency", p:"The CEF and N-9 are the only two units that exist and operate before the contingency is activated."}
+   ],
+   cards:[
+    ["What does CEF stand for?","Contingency Expeditionary Force."],
+    ["What is the CEF's role?","The primary action force when aggressive action is necessary to save lives."],
+    ["What are the CEF's specialties?","Forward recon, security, protection, area denial, and rapid seizure of territory."],
+    ["Which two units operate before the contingency?","The CEF and N-9."],
+    ["What is the purpose of force in the CEF?","To protect and save lives."],
+    ["Rule 1 of the rules of action?","Save life first."],
+    ["Rule 2 of the rules of action?","Identify the target before you shoot."],
+    ["Rule 3 of the rules of action?","Use the least force that will work, and stop when the threat stops."],
+    ["Rule 4 of the rules of action?","Protect noncombatants and know what is behind your target."],
+    ["Rule 5 of the rules of action?","Treat captured or surrendering people humanely and give them medical care."],
+    ["Rule 6 of the rules of action?","Operate lawfully and hand over to civil authority when it can act."],
+    ["Rule 7 of the rules of action?","Report and review every action."],
+    ["What do you hand a seized site over to?","Civil authority, as soon as it can act."],
+    ["What does the CEF emblem show?","The CABAL TACTICAL tower with the Raider skull, flanked by scimitars."]
+   ]},
+ { id:"cf2", code:"CF.2", title:"Team Structure & Roles", quals:"All Raiders",
+   blurb:"How a Raider team is built, who does what, and how it scales.",
+   ref:[
+    {h:"Structure", cols:["Unit","Size","Notes"], rows:CEF_ORG},
+    {h:"Roles", cols:["Role","Duties"], rows:CEF_ROLES},
+    {h:"Reference: Marine Raider structure", p:"The Marine Raider Regiment has a headquarters company and three battalions. Each battalion has four companies, and each company has four teams of 14. A captain commands each team and a master sergeant is the team chief."}
+   ],
+   cards:[
+    ["How many are in a CEF fire team?","4."],
+    ["How many are in a CEF element?","8, two fire teams."],
+    ["How many are in a full CEF team?","Up to 14."],
+    ["How many teams are in a troop?","4."],
+    ["How many people are in 3 full teams of 14?","42."],
+    ["Who sets and enforces standards on the team?","The team chief."],
+    ["Who leads each fire team?","An element leader."],
+    ["Which role gets the team through doors and barriers?","The breacher."],
+    ["Which role watches from a position of advantage?","The overwatch marksman."],
+    ["Which two roles run casualty care and extraction?","The medics, two per team."],
+    ["Who keeps the PACE plan working?","The communications operator."],
+    ["Who plans routes and keeps the observation log?","Reconnaissance and intelligence."],
+    ["Who tracks fuel, water, and ammunition?","Driver and logistics."],
+    ["How many are in a Marine Raider team?","14."],
+    ["Who commands a Marine Raider team?","A captain, with a master sergeant as team chief."]
+   ]},
+ { id:"cf3", code:"CF.3", title:"Rescue & Security Operations", quals:"NQ.M2, NQ.T1, NQ.T2",
+   blurb:"The sequence for a rescue, and the rules for security, checkpoints, area denial, and site handover.",
+   ref:[
+    {h:"The rescue sequence", list:[
+      "Plan: gather information about the people, the place, and the threat. Choose the safest option that works.",
+      "Contain: close off the area so no one can leave or enter, and keep bystanders away.",
+      "Rescue: move fast with a rehearsed plan, control the scene, and identify every person before force.",
+      "Treat and evacuate: MARCHE, move to cover, and send the 9-line (SG.1, SG.4).",
+      "Hand over: pass the people and the site to civil authority, with a report."
+    ]},
+    {h:"Priorities of life", p:"Hostages and victims first, then bystanders, then the team, then the subject (SG.8)."},
+    {h:"Security tasks", list:[
+      "Convoys: keep spacing, check radios, and have a plan for a breakdown or contact.",
+      "Checkpoints: signs and lights, searchers separate from the cover team, and no one in the path of a vehicle (SG.12).",
+      "Area denial: close an area to keep people out of danger, using signs, barriers, and patrols.",
+      "Site seizure: take and hold a critical site, then hand it to civil authority."
+    ]},
+    {h:"Casualty extraction", list:[
+      "Care under fire: return fire or take cover, stop massive bleeding, and move the casualty to cover.",
+      "Move the casualty by drag or carry to a safe place, then reassess.",
+      "Prepare the 9-line and the MIST report while treating (SG.1, SG.3)."
+    ]}
+   ],
+   cards:[
+    ["What are the five steps of the rescue sequence?","Plan, contain, rescue, treat and evacuate, hand over."],
+    ["What does 'contain' mean in a rescue?","Close off the area so no one leaves or enters and bystanders stay away."],
+    ["Who is protected first?","Hostages and victims."],
+    ["What is the order of safety priorities?","Hostages and victims, bystanders, the team, then the subject."],
+    ["What must happen before force is used?","Positive identification of the threat."],
+    ["Why know what is behind your target?","A missed shot can hit someone else."],
+    ["What do you do in care under fire?","Return fire or take cover, stop massive bleeding, and move the casualty to cover."],
+    ["What do you prepare while treating a casualty?","The 9-line and the MIST report."],
+    ["Who must not stand in a vehicle's path at a checkpoint?","Anyone."],
+    ["Why separate searchers from the cover team?","So someone is always watching while others search."],
+    ["What is area denial?","Closing an area to keep people out of danger."],
+    ["Who gets a seized site after it is secured?","Civil authority."],
+    ["What is the last step of the rescue sequence?","Hand over the people and the site, with a report."],
+    ["What should every convoy have a plan for?","A breakdown or contact."]
+   ]},
+ { id:"cf4", code:"CF.4", title:"Reconnaissance & Reporting", quals:"NQ.N1, NQ.N2, NQ.R2",
+   blurb:"How to see without being seen and report what you saw, not what you think.",
+   ref:[
+    {h:"Purpose", p:"Reconnaissance gets information. The mission is to come back with it, not to fight. Avoid contact unless the mission or safety requires it."},
+    {h:"Types", list:["Route: is the road, bridge, or path passable and safe?","Area: what is in this area, and who is in it?","Site: what is the layout, the entrances, and the people at this place?"]},
+    {h:"How to observe", list:[
+      "Use cover and concealment. Do not skyline yourself on a ridge.",
+      "Scan in sectors, from near to far, and then again.",
+      "Watch for patterns: who comes and goes, when, and how many.",
+      "Keep a log with times. Record what you saw, not what you think.",
+      "Make a sketch with a north arrow and distances.",
+      "Leave no trace and return the way you planned, or by your alternate."
+    ]},
+    {h:"Reporting", list:["Use SALUTE: Size, Activity, Location, Unit, Time, Equipment (SG.3).","Send 'negative' reports too. 'Nothing seen' is information.","Send reports on the radio schedule. Keep them short and use call signs (SG.2)."]}
+   ],
+   cards:[
+    ["What is the purpose of reconnaissance?","To get information and bring it back."],
+    ["Should recon try to fight?","No. Avoid contact unless the mission or safety requires it."],
+    ["What are the three types of recon?","Route, area, and site."],
+    ["What does SALUTE stand for?","Size, Activity, Location, Unit, Time, Equipment."],
+    ["Why avoid skylining yourself?","You are easy to see against the sky."],
+    ["How do you scan an area?","In sectors, from near to far, then again."],
+    ["What goes in an observation log?","What you saw, with times, not what you think."],
+    ["What do you add to every sketch?","A north arrow and distances."],
+    ["What is a negative report?","A report that nothing was seen."],
+    ["Why send negative reports?","'Nothing seen' is useful information."],
+    ["Why watch for patterns?","They show who comes and goes, when, and how many."]
+   ]},
+ { id:"cf5", code:"CF.5", title:"Mission Planning & Orders", quals:"NQ.L1, NQ.L2",
+   blurb:"Plan with METT-TC, give a clear order, and rehearse. A simple plan that everyone understands beats a clever one that no one does.",
+   ref:[
+    {h:"METT-TC", cols:["Letter","Question"], rows:[
+      ["M","Mission: what must be done, and why?"],
+      ["E","Enemy: who or what is the threat, and what can they do?"],
+      ["T","Terrain and weather: how do the ground and weather affect us and them?"],
+      ["T","Troops and support available: who and what do we have?"],
+      ["T","Time available: how long do we have to plan and act?"],
+      ["C","Civil considerations: who else is there, and how will they be affected?"]
+    ]},
+    {h:"Planning rules", list:[
+      "Plan backward from the objective. Work out what must happen last, then what comes before it.",
+      "Use no more than one third of the time to plan, and leave two thirds for the people under you to plan and rehearse.",
+      "Know the intent two levels up, so you can act if the plan fails.",
+      "Have a plan for what goes wrong: actions on contact, abort criteria, and the PACE plan (SG.2).",
+      "Rehearse. A rehearsed plan survives contact better.",
+      "Back-brief. Each person repeats their task."
+    ]},
+    {h:"The order", p:"Use the five paragraphs: Situation, Mission, Execution, Sustainment, and Command and signal (SG.7)."}
+   ],
+   cards:[
+    ["What does METT-TC stand for?","Mission, Enemy, Terrain and weather, Troops and support, Time, Civil considerations."],
+    ["What does the C in METT-TC stand for?","Civil considerations."],
+    ["What are the five paragraphs of an order?","Situation, Mission, Execution, Sustainment, Command and signal."],
+    ["What is reverse planning?","Plan backward from the objective."],
+    ["What is the one-third, two-thirds rule?","Use one third of the time to plan and leave two thirds for the people under you."],
+    ["Why know the intent two levels up?","So you can act if the plan fails."],
+    ["What do you plan for besides success?","What goes wrong: contact, abort criteria, and communications failure."],
+    ["Why rehearse?","A rehearsed plan survives contact better."],
+    ["What is a back-brief?","Each person repeats their task and the plan to the leader."],
+    ["What does an abort criterion do?","Says when to stop and withdraw."]
+   ]},
+ { id:"cf6", code:"CF.6", title:"Raider Heritage", quals:"All Raiders",
+   blurb:"Where the name and the spirit come from. The CEF takes its name and emblem from the Marine Raiders.",
+   ref:[
+    {h:"The first Raiders", p:"The Marine Raiders of World War II were an elite amphibious light infantry force. The modern Marine Raiders are named in their honor."},
+    {h:"The modern Marine Raiders", p:"The Marine Raider Regiment, part of Marine Forces Special Operations Command (MARSOC), has been active since 2006 and is based at Camp Lejeune, North Carolina and Camp Pendleton, California. On 6 August 2014 its units were officially given the Marine Raider name, in commemoration of the World War II Raiders."},
+    {h:"Mottos", list:[
+      "'Always Faithful, Always Forward' is listed as the Marine Raider Regiment's motto.",
+      "'Spiritus Invictus', meaning an unconquerable spirit, is the motto MARSOC uses and the one Raiders are best known for."
+    ]},
+    {h:"Selection and training in the real force", p:"Marine Raider candidates pass a screening and an Assessment and Selection program, and then attend the roughly nine-month Marine Raider Course. Published lengths of Assessment and Selection have varied, so this site gives no exact figure. The CEF's own assessment and course are shorter and are built on N-9 qualifications."},
+    {h:"The CEF emblem", p:"The CEF emblem is the CABAL TACTICAL tower bearing the signature skull from MARSOC, the Marine Raiders, usually flanked by scimitars and sometimes encircled by a wreath."}
+   ],
+   cards:[
+    ["What were the World War II Marine Raiders?","An elite amphibious light infantry force."],
+    ["When did Marine Raider units officially get the Raider name back?","6 August 2014."],
+    ["Where is the Marine Raider Regiment based?","Camp Lejeune, North Carolina, and Camp Pendleton, California."],
+    ["Which motto is listed for the Marine Raider Regiment?","Always Faithful, Always Forward."],
+    ["What does 'Spiritus Invictus' mean?","An unconquerable spirit."],
+    ["About how long is the Marine Raider Course?","About nine months."],
+    ["What does the CEF emblem draw on?","The CABAL TACTICAL tower and the Marine Raider skull."],
+    ["Which Marine command does the Raider Regiment belong to?","Marine Forces Special Operations Command (MARSOC)."],
+    ["How many people are in a Marine Raider team?","14."],
+    ["Who commands a Marine Raider team?","A captain, with a master sergeant as team chief."]
+   ]}
+];
+GEN.cf2 = [
+  () => { const t = rnd(2, 6), r = t * 14; return { q:`${t} full CEF teams of 14: how many people?`, a:String(r), w:uniq([r + 14, r - 14, t * 12, t * 4, r + 4].map(String), String(r), 3) }; },
+  () => { const n = rnd(2, 12), r = n * 4; return { q:`${n} fire teams: how many people at 4 per team?`, a:String(r), w:uniq([n * 8, n * 3, n * 14, r + 4, r - 4].map(String), String(r), 3) }; },
+  () => { const t = rnd(1, 4), r = t * 8; return { q:`${t} elements at 8 people each: how many in total?`, a:String(r), w:uniq([t * 4, t * 14, r + 8, t * 12, r - 8].map(String), String(r), 3) }; }
+];
+GEN.cf5 = [
+  orderQ("METT-TC: which element is number", ["Mission","Enemy","Terrain and weather","Troops and support available","Time available","Civil considerations"]),
+  orderQ("The five-paragraph order: which paragraph is", ["Situation","Mission","Execution","Sustainment","Command and signal"]),
+  () => { const m = pick([30, 60, 90, 120, 180]); const r = m / 3, o = m - r; return { q:`You have ${m} minutes. By the one-third, two-thirds rule, how many minutes do your people get?`, a:o + " minutes", w:uniq([r, m / 2, o + 10, r + 10, m].map(v => v + " minutes"), o + " minutes", 3) }; }
+];
+GEN.cf3 = [ orderQ("The rescue sequence: which step is", ["Plan","Contain","Rescue","Treat and evacuate","Hand over"]) ];
+
+const cefMissions = [
+  ["Forward reconnaissance","Find out what is ahead before the force or the people arrive. See without being seen, and report (CF.4)."],
+  ["Security and protection","Protect clinics, water points, convoys, and crowds from armed threats."],
+  ["Rescue","Free hostages, extract casualties, and bring people out of danger (CF.3)."],
+  ["Area denial","Close an area to keep people out of a hazard or armed groups out of a place that matters."],
+  ["Rapid seizure","Take and hold critical sites such as a water plant, clinic, or power station, then hand them to civil authority."]
+];
+function cefHome(){
+  const tasks = cefMissions.map(m => `<li class="lesson cut"><b>${esc(m[0])}</b>${lk(m[1])}</li>`).join("");
+  return `
+  <p class="eyebrow">// CABAL Tactical International</p>
+  <h1>CEF <span class="tag">Raiders</span></h1>
+  <p class="motto" style="font-size:1.25rem;letter-spacing:.18em">Contingency Expeditionary Force</p>
+  ${rule}
+  <article class="unit cut">
+    <img src="img/cef.png" alt="CEF emblem: a tower bearing a skull, flanked by scimitars">
+    <div>
+      <p>CEF, the Contingency Expeditionary Force, serves as the specialized combative force for RHODES ISLAND, specializing in forward recon, security, protection, area denial, and rapid seizure of territory. The CEF is made up of the best of the best, and draws multidisciplinary personnel from all branches of RHODES ISLAND. The CEF, along with N-9, are the only two units that exist and operate prior to the activation of the contingency.</p>
+    </div>
+  </article>
+  <p>The Raiders are the primary action force of RHODES ISLAND. When aggressive action is necessary in order to save lives, they are the ones who go. They are heavily inspired by the Marine Raiders, and they hold themselves to the same simple standard: an unconquerable spirit, and a team that is stronger than any one of its members.</p>
+  <div class="sub">Sections</div>
+  <div class="tiles">
+    <a class="tile cut" href="#/cef/organization"><span class="idx">01</span><b>Organization &amp; Roles</b><span class="go"><span>ACCESS</span><span>&#9654;</span></span></a>
+    <a class="tile cut" href="#/cef/selection"><span class="idx">02</span><b>Selection &amp; Qualifications</b><span class="go"><span>ACCESS</span><span>&#9654;</span></span></a>
+    <a class="tile cut" href="#/cef/pipeline"><span class="idx">03</span><b>Raider Course</b><span class="go"><span>ACCESS</span><span>&#9654;</span></span></a>
+    <a class="tile cut" href="#/cef/study"><span class="idx">04</span><b>Study Guide</b><span class="go"><span>ACCESS</span><span>&#9654;</span></span></a>
+  </div>
+  <div style="margin-top:26px">${sech("Mission")}</div>
+  <p>Save lives by decisive, disciplined action when nothing less will work, and then hand control back to civil authority as soon as it can act.</p>
+  <ul class="lessons">${tasks}</ul>
+  <div style="margin-top:26px">${sech("Rules of Action")}</div>
+  <ul class="sq">
+    <li><b>Save life first.</b> The point of force is to protect people.</li>
+    <li><b>Identify before you shoot.</b> No positive identification, no shot.</li>
+    <li><b>Least force that works.</b> Stop when the threat stops.</li>
+    <li><b>Protect noncombatants,</b> and know what is behind your target.</li>
+    <li><b>Treat captured people humanely</b> and give them medical care.</li>
+    <li><b>Stay lawful.</b> Hand over to civil authority as soon as it can act.</li>
+    <li><b>Report and review.</b> Every action ends with an after-action review.</li>
+  </ul>
+  <div style="margin-top:26px">${sech("Heritage")}</div>
+  <p>The CEF emblem is the CABAL TACTICAL tower bearing the signature skull from the Marine Raiders, flanked by scimitars. The Raider name goes back to the Marine Raiders of World War II. Their modern successors are known by the motto <i>Spiritus Invictus</i>: an unconquerable spirit. Read more in <a class="linkcode" href="#/cef/study/cf6">CF.6</a>.</p>
+  <p class="callout cut">RHODES ISLAND and the CEF work lawfully and only as a backup plan. The CEF is not a plot to overthrow, challenge, or terrorize any government or society.</p>
+  <p class="xlink">Part of <a href="rhodes-island.html#/rhodes-island">RHODES ISLAND</a> &middot; Qualifications at <a href="index.html#/home">November-9</a></p>`;
+}
+function cefOrganization(){
+  return `${crumbs([["CEF","#/cef"],["Organization & Roles"]])}
+  <p class="eyebrow">// Structure</p>
+  <h1>Organization &amp; Roles</h1>${rule}
+  <p>A Raider team is built around a four-person fire team and scales with the people available. It is modeled on the Marine Raider team of 14, with a captain as team leader and a master sergeant as team chief.</p>
+  <div class="sub">Structure</div>
+  <div class="tblw"><table class="tbl"><thead><tr><th>Unit</th><th>Size</th><th>Notes</th></tr></thead><tbody>${CEF_ORG.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${lk(r[2])}</td></tr>`).join("")}</tbody></table></div>
+  <div class="sub">Roles in a team of 14</div>
+  <div class="tblw"><table class="tbl"><thead><tr><th>Role</th><th>Duties</th></tr></thead><tbody>${CEF_ROLES.map(r => `<tr><td>${esc(r[0])}</td><td>${lk(r[1])}</td></tr>`).join("")}</tbody></table></div>
+  <div class="sub">Command and control</div>
+  <ul class="sq">
+    <li>Everyone knows who is in command and who takes over, in writing, before every mission.</li>
+    <li>Everyone knows the leader's intent and the intent two levels up.</li>
+    <li>${lk("The PACE plan is briefed and rehearsed (SG.2).")}</li>
+    <li>Anyone, of any rank, can call stop for safety.</li>
+  </ul>
+  <p><a class="btn cut" href="#/cef/study/cf2">Study CF.2: Team Structure &amp; Roles &#9654;</a></p>`;
+}
+function cefSelection(){
+  const stages = CEF_STAGES.map(s => `<li class="lesson cut"><b>${esc(s[0])} <span class="pwhen">${esc(s[1])}</span></b>${lk(s[2])}</li>`).join("");
+  return `${crumbs([["CEF","#/cef"],["Selection & Qualifications"]])}
+  <p class="eyebrow">// Standards</p>
+  <h1>Selection &amp; Qualifications</h1>${rule}
+  <p>The CEF takes the best of the best. Selection tests character, judgment, teamwork, and resilience, and it starts from the N-9 qualifications as the entry standard. It is modeled on the way the Marine Raiders assess candidates: a screening, an assessment of about four weeks, and then a training course.</p>
+  <div class="sub">Entry requirement</div>
+  <p class="callout cut">Hold every <a href="index.html#/qualification">N-9 qualification</a>: shooting (NQ.S1 to S4 and NQ.S.A), first aid (NQ.F1 to F7), physical (NQ.P1 and NQ.P2 with the HRT extras), navigation (NQ.N1, N2), movement (NQ.M1 to M3), radio (NQ.R1, R2), leadership (NQ.L1, L2), and judgment (NQ.T1, T2).</p>
+  <div class="sub">Stages</div>
+  <ul class="lessons">${stages}</ul>
+  <div class="sub">What the board looks for</div>
+  <ul class="sq">${CEF_ATTR.map(a => `<li>${lk(a)}</li>`).join("")}</ul>
+  <div class="sub">Safety rules for selection</div>
+  <ul class="sq">${CEF_SAFE.map(a => `<li>${esc(a)}</li>`).join("")}</ul>`;
+}
+function cefPipeline(){
+  const phases = CEF_PIPE.map(p => `
+    <details class="phase" id="${p.id}">
+      <summary class="cut"><span class="code cut">${p.code}</span><span class="ptitle">${esc(p.title)}</span><span class="pwhen">${esc(p.when)}</span></summary>
+      <div class="pbody">
+        <p class="goal">${esc(p.goal)}</p>
+        <ul class="lessons">${p.lessons.map(l => `<li class="lesson cut"><b>${esc(l[0])}</b>${lk(l[1])}</li>`).join("")}</ul>
+        <div class="passbox cut"><h4>Pass standard</h4><ul class="sq">${p.exit.map(e => `<li>${lk(e)}</li>`).join("")}</ul></div>
+      </div>
+    </details>`).join("");
+  return `${crumbs([["CEF","#/cef"],["Raider Course"]])}
+  <p class="eyebrow">// 16 weeks</p>
+  <h1>Raider Course</h1>${rule}
+  <p>The Raider Course turns a selected candidate into a Raider. It runs in five phases over 16 weeks and builds on the N-9 qualifications. It is modeled on the Marine Raider training course, which starts with basic skills, then small unit tactics, and ends with a culminating exercise.</p>
+  <p class="callout cut">All force-on-force training uses simulation or training weapons. Live fire happens only on a certified range with a range safety officer.</p>
+  <div class="pipes">${phases}</div>`;
+}
+function cefStudyIndex(){
+  const list = CFDECKS.map(d => `<a class="pipe cut" href="#/cef/study/${d.id}"><span class="code cut">${d.code}</span><span class="ptitle">${esc(d.title)}</span><span class="pwhen">${esc(d.quals)}</span></a>`).join("");
+  return `${crumbs([["CEF","#/cef"],["Study Guide"]])}
+  <p class="eyebrow">// Learn the material</p>
+  <h1>Study Guide <span class="tag">CF</span></h1>${rule}
+  <p>Each deck has a reference sheet, flashcards, and a quiz. For the N-9 skills the Raiders also need, such as the 9-line, radio, first aid, and navigation, use the <a href="index.html#/study">N-9 Study Guide</a>.</p>
+  <div class="pipes">${list}</div>
+  <div class="foot"><span>Flashcard progress is saved on this device only.</span><button class="linkbtn" id="sreset">Clear all progress</button></div>`;
+}
+function cefDeck(id){
+  const d = CFDECKS.find(x => x.id === id);
+  if (!d) return cefStudyIndex();
+  return `${crumbs([["CEF","#/cef"],["Study Guide","#/cef/study"],[d.code]])}
+  <p class="eyebrow">// ${esc(d.quals)}</p>
+  <h1>${esc(d.title)} <span class="tag">${d.code}</span></h1>${rule}
+  <p>${lk(d.blurb)}</p>
+  <div class="segs" role="tablist"><button data-m="ref" class="on">Reference</button><button data-m="cards">Flashcards</button><button data-m="quiz">Quiz</button></div>
+  <div id="sbody"></div>`;
+}
+/* ============ END CEF ============ */
+
 function decks(){
   const cards = [];
   Object.values(QUALS).forEach(set => set.sections.forEach(sec => sec.drills.forEach(d =>
     cards.push([`${sec.code} ${d.n}${d.extra ? " (extra credit)" : ""}: what is the standard?`, (d.c ? d.c + " " : "") + d.t]))));
-  return STUDY.map(d => EXTRA[d.id] ? Object.assign({}, d, { cards:d.cards.concat(EXTRA[d.id]) }) : d).concat(NEWDECKS).concat([{ id:"sgq", code:"SG.Q", title:"Qualification Standards", quals:"All qualifications",
+  return STUDY.map(d => EXTRA[d.id] ? Object.assign({}, d, { cards:d.cards.concat(EXTRA[d.id]) }) : d).concat(NEWDECKS).concat(RFDECKS).concat(CFDECKS).concat([{ id:"sgq", code:"SG.Q", title:"Qualification Standards", quals:"All qualifications",
     blurb:"Every drill in every qualification, as a question and its exact standard. Use the flashcards to learn the pass marks.",
     ref:[{ h:"All standards", cols:["Drill","Standard"], rows:cards }], cards }]);
 }
 function studyIndex(){
-  const list = decks().map(d => `<a class="pipe cut" href="#/study/${d.id}"><span class="code cut">${d.code}</span><span class="ptitle">${esc(d.title)}</span><span class="pwhen">${esc(d.quals)}</span></a>`).join("");
+  const list = decks().filter(d => !d.id.startsWith("rf") && !d.id.startsWith("cf")).map(d => `<a class="pipe cut" href="#/study/${d.id}"><span class="code cut">${d.code}</span><span class="ptitle">${esc(d.title)}</span><span class="pwhen">${esc(d.quals)}</span></a>`).join("");
   return `${crumbs([["Home","#/home"],["Study Guide"]])}
   <p class="eyebrow">// Learn the material</p>
   <h1>Study Guide <span class="tag">SG</span></h1>${rule}
@@ -1710,8 +2831,18 @@ function route(){
   else if (page === "rhodes-island") { html = rhodesHome(); site = "ri"; }
   else if (page === "rhodes-island/units") { html = rhodesUnits(); site = "ri"; }
   else if (page === "rhodes-island/preparation") { html = rhodesPrep(); site = "ri"; }
+  else if (page === "rhodes-island/roadmap") { html = rhodesRoadmap(); site = "ri"; }
+  else if (page === "rhodes-island/library") { html = rhodesLibrary(); site = "ri"; }
+  else if (page === "rhodes-island/resources") { html = rhodesResources(); site = "ri"; }
+  else if (page.startsWith("rhodes-island/field/")) { sk = page.split("/")[2]; html = fieldPage(sk); site = "ri"; }
+  else if (page === "cef") { html = cefHome(); site = "cef"; }
+  else if (page === "cef/organization") { html = cefOrganization(); site = "cef"; }
+  else if (page === "cef/selection") { html = cefSelection(); site = "cef"; }
+  else if (page === "cef/pipeline") { html = cefPipeline(); site = "cef"; }
+  else if (page === "cef/study") { html = cefStudyIndex(); site = "cef"; }
+  else if (page.startsWith("cef/study/")) { sk = page.split("/")[2]; html = cefDeck(sk); site = "cef"; }
   else html = home();
-  const own = (window.DEFAULT_ROUTE || "#/home").indexOf("rhodes") > -1 ? "ri" : "n9";
+  const own = SITEKEY();
   if (site !== own) { location.replace(window.DEFAULT_ROUTE); return; }
   setSite(site);
   app.innerHTML = html;
@@ -1719,7 +2850,7 @@ function route(){
   if (qk) wireQual(qk, anchor);
   if (page === "field-guide") wireFG(anchor);
   if (sk) wireStudy(sk);
-  if (page === "study") wireStudyIndex();
+  if (page === "study" || page === "cef/study") wireStudyIndex();
   if (!qk && site === "n9" && page !== "qualification") wireSearch();
 }
 window.addEventListener("hashchange", route);
