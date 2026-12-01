@@ -145,7 +145,7 @@ const FIELDGUIDE = {
    { id:"fg-2", code:"FG.2", title:"Individual Skills", when:"Weeks 3–5",
      goal:"Make every operator competent alone before asking them to work in a team.",
      lessons:[
-      ["Marksmanship to standard (NQ.S1 to NQ.S4) (SG.9)","Train the drills one at a time, starting slow and adding time pressure gradually. Teach the pistol only after rifle handling is safe. Always run drills at their stated distance. Fire the course for practice with no warm-up penalty until the final week."],
+      ["Marksmanship to standard (NQ.S1 to NQ.S4) (SG.9)","Train the drills one at a time, starting slow and adding time pressure gradually. Teach the pistol only after rifle handling is safe. Always run drills at their stated distance."],
       ["Weapon manipulation","Teach reloads, clearing stoppages with tap-rack-assess, and switching to a sidearm. Run each at half speed, then full speed, with a safety officer."],
       ["Moving with a weapon","Using cover and concealment, crossing open ground, moving between cover, and keeping a low profile."],
       ["First aid: R, C, H, E (NQ.F3 to NQ.F6) (SG.4)","Teach chest seals, shock recognition, head injury and hypothermia care, then splints, burns, eye shields, the casualty card, and drags and carries. Use MARCHE as a checklist the trainee says aloud. Test each skill against its drill."],
@@ -164,7 +164,7 @@ const FIELDGUIDE = {
       ["Fire and maneuver","One element fires or watches while the other moves, to reach cover, protect a position, or break contact. Teach it in stages: walk it with no weapons, then training weapons, then simulation weapons, then slow live fire on a controlled range."],
       ["Breaking contact (NQ.M1)","Withdrawing in order, by bounds, to a rally point, with a head count so no one is left behind. Practice the call 'contact' and the first reaction until it is automatic."],
       ["Orders and briefings (NQ.L1) (SG.7)","Teach the warning order first, then the five-paragraph order. Each trainee gives a short order, then the team repeats it back. Teach troop leading procedures as a checklist."],
-      ["Barricade and low-light shooting (NQ.S.A) (SG.9)","Teach cover first: shoot from the edge. Then low light: identify, then light. Then no-shoot discrimination and the doorway. Dry practice, then simulation, then live fire for selected shooters only."],
+      ["Barricade and low-light shooting (NQ.S.A) (SG.9)","Teach cover first: shoot from the edge. Then low light: light the area to identify the target, and never shoot at something you have not identified. Then no-shoot discrimination and the doorway. Dry practice, then simulation, then live fire for selected shooters only."],
       ["Land navigation: practical and night (NQ.N2) (SG.5)","Write a route plan every time. Run day courses, then a night course in red light with buddy pairs. Add a ruck once trainees are consistent. Always run a safety bearing and a safety vehicle."],
       ["Casualty drills as a team","Treat a casualty while the team keeps security, move the casualty, and hand off to the next responder with a MIST report (NQ.F7)."],
       ["Conditioning","Weeks 6 to 8: 5-mile run at test pace, 8-mile ruck with 45 pounds, and uniform swim practice with a lifeguard."]
@@ -192,7 +192,7 @@ const FIELDGUIDE = {
       ["Final exercise","A multi-hour scenario that covers every phase, with role-players, simulation weapons, surprises, and safety officers throughout."],
       ["Cold qualification","Run NQ.S1, NQ.S2, NQ.F1 to NQ.F6, NQ.N1, and NQ.R1 with no warm-up."],
       ["Selection gates (NQ.P1, NQ.P2, NQ.N2)","Held on separate days with medical clearance, a safety vehicle, and a lifeguard. They are pass or fail. Operators who fail get one retest after the stated wait."],
-      ["Written and oral checks (SG.1 to SG.10)","Every operator takes the quiz on every deck and must pass NQ.R2 from memory. The NQ.T2 board and interview are held for every operator."],
+      ["Written and oral checks (SG.1 to SG.12)","Every operator takes the quiz on every deck and must pass NQ.R2 from memory. The NQ.T2 board and interview are held for every operator."],
       ["Peer feedback","Teammates rate each other on reliability, communication, and judgment."],
       ["Sign-off","Two instructors sign off each operator. Anyone who falls short gets targeted retraining, unless the problem is safety."],
       ["Sustainment","Weekly drills, a monthly team exercise, and regular re-qualification, with rest built in. Operators review the study decks every month."]
@@ -240,7 +240,7 @@ SHOOTING.push({ code:"NQ.S.A", title:"Barricade, Low-Light & Selection Extension
     {n:"Timed High-Chest Shots", d:"15", c:"Starting at low ready:", t:"Fire 2 incapacitating high-chest shots within 3 seconds."},
     {n:"No-Shoot Discrimination", d:"7", c:"With 1 threat target and 1 no-shoot target presented together:", t:"Fire 2 incapacitating shots at the threat target and no shots at the no-shoot target within 4 seconds."},
     {n:"Doorway Move and Shoot", d:"10", c:"Starting 5 meters back from a doorway with a target beyond it:", t:"Advance to the doorway, scan, and fire 2 incapacitating shots at the target from outside the frame within 8 seconds."},
-    {n:"Low-Light Engagement", d:"10", c:"In low light, with a weapon light and a no-shoot target present:", t:"Identify the threat, light it, and fire 2 incapacitating shots at it within 5 seconds, with no shots at the no-shoot target."},
+    {n:"Low-Light Engagement", d:"10", c:"In low light, with a weapon light and a no-shoot target present:", t:"Light the area, positively identify the threat, and fire 2 incapacitating shots at it within 5 seconds, with no shots at the no-shoot target."},
     {n:"Low-Light Reload", d:"10", c:"In low light, with 1 round chambered and another loaded magazine staged:", t:"Fire 1 incapacitating shot, reload, and fire 1 incapacitating shot within 8 seconds."},
     {n:"Selection Run", l:"3x", u:"RUNS", b:"3 RUNS", t:"Fire the whole required NQ.S1 to NQ.S4 course three times in one session. The first two runs are familiarization. Every required drill must pass on the third, scored run."}
   ]});
@@ -332,7 +332,7 @@ const RADIOQ = [
    intro:"Radio procedure keeps messages short, clear, and safe. Every drill is tested by voice, with no notes." + retest("R1"),
    drills:[
     {n:"Radio Check", l:"1", u:"CHECK", c:"With a radio and a call sign list:", t:"Make a radio check with correct call signs and the procedure words 'over' and 'out' used correctly, never together, within 15 seconds."},
-    {n:"Phonetic Alphabet and Numbers", l:"10", u:"WORDS", t:"Spell 10 given words with the phonetic alphabet and read an 8-digit grid aloud with the standard pronunciations for 3, 5, and 9, with no errors."},
+    {n:"Phonetic Alphabet and Numbers", l:"10", u:"WORDS", t:"Spell 10 given words with the phonetic alphabet and read an 8-digit grid aloud digit by digit, saying 9 as 'niner', with no errors."},
     {n:"Procedure Words", l:"8", u:"WORDS", t:"State the meaning of 'roger', 'say again', 'wait out', 'break', 'out', 'over', 'wilco', and 'standby', 8 of 8 correct."},
     {n:"Radio Security", l:"5", u:"RULES", t:"State 5 rules for keeping a radio net secure, including no names, no plans in the clear, and keeping transmissions short."},
     {n:"PACE Plan", l:"4", u:"LEVELS", extra:1, t:"Build a Primary, Alternate, Contingency, and Emergency communications plan for a patrol within 3 minutes."}
@@ -344,8 +344,8 @@ const RADIOQ = [
     {n:"9-Line MEDEVAC: Transmit", l:"9", u:"LINES", c:"With a written casualty scenario and a radio:", t:"Transmit a complete MEDEVAC request with lines 1 to 5 first and 'break' between lines, correct in every line, within 90 seconds."},
     {n:"MIST Report", l:"4", u:"ITEMS", c:"With a casualty scenario:", t:"Send a MIST report for the mechanism of injury, the injuries, the signs and symptoms, and the treatment given, within 45 seconds."},
     {n:"SALUTE Report", l:"6", u:"ITEMS", c:"With a described enemy or threat sighting:", t:"Send a SALUTE report for size, activity, location, unit, time, and equipment, correct in every item, within 60 seconds."},
-    {n:"Call for Fire: Recite", l:"CFF", u:"ELEMENTS", t:"Recite the elements of a call for fire in order: who you are and the warning order, target location, target description, method of engagement, and method of fire and control, then the adjust, fire for effect, and end of mission steps."},
-    {n:"Call for Fire: Transmit", l:"CFF", u:"MISSION", c:"With a practice scenario, a fictional grid, and a described target:", t:"Transmit a complete call for fire including one correction (add or drop, left or right, in meters) and fire for effect, with no missing elements, within 3 minutes."},
+    {n:"Call for Fire: Recite", l:"CFF", u:"ELEMENTS", t:"Recite the six elements of a call for fire in order: observer identification, warning order, target location, target description, method of engagement, and method of fire and control, and say which are sent in each of the three transmissions."},
+    {n:"Call for Fire: Transmit", l:"CFF", u:"MISSION", c:"With a practice scenario, a fictional grid, and a described target:", t:"Transmit a complete call for fire including one correction (add or drop, left or right, in meters) and fire for effect, with the required elements and no errors, within 3 minutes."},
     {n:"SITREP", l:"1", u:"REPORT", c:"With a described situation:", t:"Send a situation report covering what is happening, where, who is affected, what you are doing, and what you need, within 60 seconds."},
     {n:"CASEVAC vs MEDEVAC", extra:1, l:"2", u:"TERMS", t:"Explain the difference between MEDEVAC and CASEVAC and when you would use each, within 60 seconds."}
    ]}
@@ -431,10 +431,10 @@ const STUDY = [
       ["9","Contamination or terrain","Wartime: N Nuclear, B Biological, C Chemical. Peacetime: a description of the terrain at the pickup site."]
     ]},
     {h:"Precedence: how fast", cols:["Code","Name","Meaning"], rows:[
-      ["A","Urgent","Must be evacuated as soon as possible, within about 1 hour, to save life, limb, or eyesight."],
-      ["B","Urgent-Surgical","Needs surgery to save life, limb, or eyesight, and about 1 hour is the limit."],
-      ["C","Priority","Needs care but is stable for a short time, within about 4 hours."],
-      ["D","Routine","Can wait, within about 24 hours."],
+      ["A","Urgent","Must be evacuated as soon as possible, within 2 hours, to save life, limb, or eyesight."],
+      ["B","Urgent-Surgical","Same urgency as A, and the patient must go to a facility that can do surgery, within 2 hours."],
+      ["C","Priority","Needs evacuation within 4 hours or the condition may worsen to urgent."],
+      ["D","Routine","Can wait, within 24 hours."],
       ["E","Convenience","Evacuate when it suits the vehicle, not a medical need."]
     ]},
     {h:"How to send it", list:[
@@ -445,7 +445,7 @@ const STUDY = [
       "Expect a read-back. Correct any error immediately.",
       "If the radio fails, move to the next step of your PACE plan (SG.2)."
     ]},
-    {h:"Example (fictional grid)", p:"'Medevac, this is Alpha Two, nine-line medevac, over.' ... 'Line one, grid four tree two one, eight fife seven fife. Break. Line two, frequency four fife point two, call sign Alpha Two. Break. Line three, one Alpha. Break. Line four, Alpha. Break. Line five, one Lima. Over.'"},
+    {h:"Example (fictional grid)", p:"'Medevac, this is Alpha Two, nine-line medevac, over.' ... 'Line one, grid four three two one, eight seven five seven. Break. Line two, frequency four five point two, call sign Alpha Two. Break. Line three, one Alpha. Break. Line four, Alpha. Break. Line five, one Lima. Over.'"},
     {h:"MEDEVAC and CASEVAC", list:[
       "MEDEVAC uses a dedicated, marked medical vehicle with medical staff to care for the patient on the way.",
       "CASEVAC uses any available vehicle that is not a dedicated medical vehicle, often without medical staff, so it carries the casualty away faster but with less care on the way."
@@ -463,10 +463,10 @@ const STUDY = [
     ["What is line 8?","Patient nationality and status."],
     ["What is line 9?","NBC contamination (wartime), or terrain description of the pickup site (peacetime)."],
     ["Which lines do you send first?","Lines 1 to 5. Lines 6 to 9 can follow while the vehicle is on its way."],
-    ["Precedence A means:","Urgent. Evacuate as soon as possible, within about 1 hour, to save life, limb, or eyesight."],
-    ["Precedence B means:","Urgent-Surgical. Needs surgery to save life, limb, or eyesight."],
-    ["Precedence C means:","Priority. Within about 4 hours."],
-    ["Precedence D means:","Routine. Within about 24 hours."],
+    ["Precedence A means:","Urgent. Evacuate as soon as possible, within 2 hours, to save life, limb, or eyesight."],
+    ["Precedence B means:","Urgent-Surgical. Same urgency as A, and the patient needs a facility that can do surgery. Within 2 hours."],
+    ["Precedence C means:","Priority. Within 4 hours."],
+    ["Precedence D means:","Routine. Within 24 hours."],
     ["Precedence E means:","Convenience. Evacuate when it suits the vehicle."],
     ["Line 4 code A means:","None."],
     ["Line 4 code B means:","Hoist."],
@@ -505,8 +505,8 @@ const STUDY = [
       ["Say again","Repeat your last message. Do not say 'repeat'."],
       ["Over","I am finished and expect a reply."],
       ["Out","I am finished and expect no reply. Never say 'over and out' together."],
-      ["Wait","Pause for a few seconds. I will call you back."],
-      ["Wait out","I need longer than a few seconds and will call you back."],
+      ["Wait","I must pause for a few seconds."],
+      ["Wait out","I must pause for longer than a few seconds, and I will call you back."],
       ["Break","Separates one part of a message from another."],
       ["Correction","I made an error. I will say it again correctly."],
       ["Read back","Repeat my message back to me exactly."],
@@ -522,7 +522,7 @@ const STUDY = [
       ["U V W X","Uniform, Victor, Whiskey, X-ray"],
       ["Y Z","Yankee, Zulu"]
     ]},
-    {h:"Numbers", p:"Say every digit on its own. N-9 standard: 0 'zero', 1 'one', 2 'two', 3 'tree', 4 'fower', 5 'fife', 6 'six', 7 'seven', 8 'eight', 9 'niner'. Grids are read as digits, so 4321 8757 is 'four tree two one, eight fife seven fife'. Times use the 24-hour clock: 'zero eight thirty hours'."},
+    {h:"Numbers", p:"Say every digit on its own, in plain words. The one change that matters is 9, which is said 'niner' so it is not mistaken for 'five' or 'nein'. Everything else is said normally. Grids are read digit by digit, so grid 4321 8757 is 'four three two one, eight seven five seven', and 9 in a grid, such as 4309, is 'four three zero niner'. Times use the 24-hour clock, digit by digit: 0930 is 'zero niner three zero hours'. Frequencies use 'point': 45.2 is 'four five point two'."},
     {h:"Radio check", p:"'Alpha Two, this is Alpha Six, radio check, over.' Reply: 'Alpha Six, this is Alpha Two, loud and clear, over.' Other replies: 'weak but readable' and 'unreadable'."},
     {h:"Radio security", list:[
       "Assume someone is listening.",
@@ -542,7 +542,8 @@ const STUDY = [
     ["What does 'Over' mean?","I am finished and I expect a reply."],
     ["What does 'Out' mean?","I am finished and I expect no reply."],
     ["Why never say 'over and out'?","They contradict each other. Over expects a reply and out does not."],
-    ["What does 'Wait out' mean?","I need longer than a few seconds and will call you back."],
+    ["What does 'Wait' mean?","I must pause for a few seconds."],
+    ["What does 'Wait out' mean?","I must pause for longer than a few seconds, and I will call you back."],
     ["What does 'Break' mean?","It separates parts of a message."],
     ["What does 'Correction' mean?","I made an error and will say it again correctly."],
     ["What does 'Read back' mean?","Repeat my message back to me exactly."],
@@ -552,11 +553,10 @@ const STUDY = [
     ["Say the letters M, N, O, P in the phonetic alphabet.","Mike, November, Oscar, Papa."],
     ["Say the letters U, V, W, Y, Z in the phonetic alphabet.","Uniform, Victor, Whiskey, Yankee, Zulu."],
     ["How do you say the digit 9 on the radio?","Niner."],
-    ["How do you say the digit 5 on the radio?","Fife."],
-    ["How do you say the digit 3 on the radio?","Tree."],
-    ["How do you say the digit 4 on the radio?","Fower."],
-    ["How do you say grid 4321 8757 on the radio?","Four tree two one, eight fife seven fife."],
-    ["How do you say 0830 on the radio?","Zero eight tree zero (hours)."],
+    ["Why is 9 said 'niner'?","So it is not mistaken for 'five' or other words over a noisy radio."],
+    ["Which digit is the one that is said differently on the N-9 radio?","9, which is said 'niner'."],
+    ["How do you say grid 4321 8757 on the radio?","Four three two one, eight seven five seven."],
+    ["How do you say 0930 on the radio?","Zero niner three zero (hours)."],
     ["What are the replies to a radio check?","Loud and clear, weak but readable, or unreadable."],
     ["What does PACE stand for?","Primary, Alternate, Contingency, Emergency."],
     ["Name 3 radio security rules.","No names, no unit strengths or plans in the clear, and keep messages short. Assume someone is listening."],
@@ -589,15 +589,25 @@ const STUDY = [
       "Keep it to the point and give the most important item first."
     ]},
     {h:"Contact report", p:"'Contact' followed by direction and distance, for example 'Contact, north, two hundred meters.' This is a quick warning. Follow it with a SALUTE report as soon as you can."},
-    {h:"Call for fire", cols:["Step","What you send"], rows:[
-      ["1. Observer ID and warning order","Who you are calling, who you are, and the type of mission, such as 'fire mission'. Say 'adjust fire' if you need to correct the fire before final effect, or 'fire for effect' if you want it right away."],
-      ["2. Target location","The grid of the target, plus the direction from you to the target."],
-      ["3. Target description","What it is and what it is doing, for example 'infantry platoon in the open'."],
-      ["4. Method of engagement","How you want it to be done: type of fire, and 'danger close' if friendly troops are close."],
-      ["5. Method of fire and control","When to fire, such as 'at my command'."],
-      ["6. Corrections","After the first rounds land, correct them from your line to the target: 'right 100, add 200'. Say left or right first, then add or drop, in meters."],
-      ["7. Fire for effect","When the rounds are on target, call 'fire for effect'."],
-      ["8. End of mission","Report the result, for example 'end of mission, target destroyed'."]
+    {h:"Call for fire: six elements, three transmissions", cols:["Element","What you send"], rows:[
+      ["1. Observer identification","Who you are calling and who you are, using call signs. This clears the net."],
+      ["2. Warning order","The type of mission: adjust fire (you will correct the rounds), fire for effect (final result right away), suppress, or immediate suppression. It also says how you will give the target location: grid, polar, or shift from a known point. Example: 'Adjust fire, over.'"],
+      ["3. Target location","The grid of the target, or the direction and distance from you, or a shift from a known point."],
+      ["4. Target description","What the target is: the size and number, the type, the degree of protection, and the status. Example: 'Infantry platoon in the open.'"],
+      ["5. Method of engagement (optional)","How you want it attacked, such as 'danger close' if friendly troops are close, and the ammunition."],
+      ["6. Method of fire and control (optional)","When to fire, such as 'at my command' or 'time on target'."]
+    ]},
+    {h:"The three transmissions", list:[
+      "First: observer identification and warning order.",
+      "Second: target location.",
+      "Third: target description, method of engagement, and method of fire and control.",
+      "Each is read back by the fire direction center. Correct any error you hear."
+    ]},
+    {h:"Corrections and ending", list:[
+      "After the first rounds land, correct them from your line to the target: 'Direction (to the target), left or right (meters), add or drop (meters)'. Example: 'Direction 2500, left 150, add 100.'",
+      "When the rounds are on target, call 'fire for effect'.",
+      "'Check firing' means stop firing now. Use it if you realize you sent a wrong correction, then send the right one.",
+      "End the mission with a short report of the result, for example 'end of mission, target destroyed'."
     ]},
     {h:"Practice note", p:"N-9 does not use indirect fire. The call-for-fire format is a knowledge standard and is practiced with fictional grids and described targets."}
    ],
@@ -614,25 +624,31 @@ const STUDY = [
     ["In SALUTE, what is 'E'?","Equipment: weapons, vehicles, and gear."],
     ["What goes in a SITREP?","What is happening, where, who is affected, what you are doing, and what you need."],
     ["What is a contact report?","'Contact' with a direction and distance, followed by a SALUTE report as soon as possible."],
-    ["What is step 1 of a call for fire?","Observer identification and warning order."],
-    ["What is step 2 of a call for fire?","Target location (grid and direction)."],
-    ["What is step 3 of a call for fire?","Target description."],
-    ["What is step 4 of a call for fire?","Method of engagement."],
-    ["What is step 5 of a call for fire?","Method of fire and control."],
-    ["How are corrections sent in a call for fire?","From the line between you and the target, left or right first, then add or drop, in meters."],
+    ["How many elements are in a call for fire?","Six: observer identification, warning order, target location, target description, method of engagement, method of fire and control."],
+    ["How many radio transmissions make up a call for fire?","Three."],
+    ["What is in the first transmission of a call for fire?","Observer identification and warning order."],
+    ["What is in the second transmission of a call for fire?","Target location."],
+    ["What is in the third transmission of a call for fire?","Target description, method of engagement, and method of fire and control."],
+    ["What are the types of mission in a warning order?","Adjust fire, fire for effect, suppress, and immediate suppression."],
+    ["What goes in a target description?","The size and number, the type, the degree of protection, and the status."],
+    ["Which elements of a call for fire are optional?","Method of engagement and method of fire and control."],
+    ["What does 'at my command' mean?","The observer will tell the guns when to fire."],
+    ["How are corrections sent in a call for fire?","From the line to the target: direction, then left or right, then add or drop, in meters."],
     ["What does 'fire for effect' mean?","The rounds are on target, so fire for the final result."],
+    ["What does 'check firing' mean?","Stop firing now."],
+    ["What do you do if you send a wrong correction?","Say 'check firing', then send the right correction."],
     ["What does 'danger close' mean?","Friendly troops are within the area where the rounds could hit them, so extra care is needed."],
     ["What is the difference between 'adjust fire' and 'fire for effect'?","Adjust fire corrects the rounds first. Fire for effect goes straight to the final result."],
     ["What does 'end of mission' report?","The result, such as target destroyed."]
    ]},
 
  { id:"sg4", code:"SG.4", title:"First Aid: MARCHE and Casualty Care", quals:"NQ.F1 to NQ.F7",
-   blurb:"MARCHE is the order to treat life threats. Do it in this order every time, because the problem that kills fastest comes first.",
+   blurb:"MARCHE is the order to treat life threats. Do it in this order every time, because the problem that kills fastest comes first. This deck is a study aid. It does not replace a certified course such as Stop the Bleed, a Red Cross first aid course, or a civilian tactical casualty care course, which include hands-on practice with an instructor.",
    ref:[
     {h:"MARCHE", cols:["Letter","Treat","How"], rows:[
-      ["M","Massive hemorrhage","Apply a tourniquet 2 to 3 inches above the wound and not over a joint. Tighten until the bleeding stops. Write the time on the casualty. If bleeding is not controlled, put a second tourniquet beside the first. For wounds where a tourniquet cannot go, pack the wound with gauze, hold hard pressure for at least 3 minutes, then use a pressure bandage."],
-      ["A","Airway","Open the airway with a chin lift, or a jaw thrust if you suspect a neck injury. Insert a lubricated nasopharyngeal airway along the floor of the nose. If the casualty cannot protect the airway and is breathing, place them on their side in the recovery position."],
-      ["R","Respiration","Check for breathing and look at the chest. For an open chest wound, apply a vented chest seal as the casualty breathes out. Watch for the breathing getting worse. Needle decompression is an advanced skill for a trained medic and is not an N-9 qualification."],
+      ["M","Massive hemorrhage","Under fire, if you cannot find the wound or there is no time, put the tourniquet on 'high and tight' over clothing and move to cover. Once behind cover, put it directly on the skin 2 to 3 inches above the wound and not over a joint. Tighten until the bleeding stops. Write the time on the casualty. If bleeding is not controlled, put a second tourniquet side by side with the first. For wounds where a tourniquet cannot go, pack the wound with gauze, hold hard pressure for at least 3 minutes, then use a pressure bandage."],
+      ["A","Airway","Open the airway with a chin lift, or a jaw thrust if you suspect a neck injury. Insert a lubricated nasopharyngeal airway straight back along the floor of the nose, and do not force it. If you meet resistance, try the other nostril. If the casualty cannot protect the airway and is breathing, place them on their side in the recovery position."],
+      ["R","Respiration","Check for breathing and look at the chest. For an open chest wound, apply a vented chest seal as the casualty breathes out. Watch for the breathing getting worse. If it does, lift or remove the seal to let air escape, reassess, and get a trained medic. Needle decompression is an advanced skill for a trained medic and is not an N-9 qualification."],
       ["C","Circulation","Check for signs of shock: fast weak pulse, pale cool clammy skin, and confusion. Control bleeding again, lay the casualty down, and keep them warm."],
       ["H","Head injury and Hypothermia","Check consciousness (Alert, Voice, Pain, Unresponsive). Keep the airway open and monitor. Prevent heat loss by removing wet clothing, insulating from the ground, and covering the head."],
       ["E","Everything else","Check the casualty head to toe. Splint broken bones after checking circulation, movement, and sensation before and after. Cover burns with a dry dressing. Protect eye injuries with a rigid shield and no pressure. Record everything on a casualty card."]
@@ -653,16 +669,19 @@ const STUDY = [
       "Reassess after every treatment and again when you move the casualty.",
       "Write the time of every tourniquet on the casualty.",
       "Never remove a tourniquet unless a trained medic tells you to.",
+      "Make sure the area is safe for you before you go to a casualty.",
+      "Do not remove objects stuck in a wound. Pad around them instead.",
+      "Do not give food or drink to a casualty who is not fully alert.",
       "Give a MIST handoff when care changes hands."
     ]}
    ],
    cards:[
     ["What does MARCHE stand for?","Massive hemorrhage, Airway, Respiration, Circulation, Head injury and Hypothermia, Everything else."],
     ["Which MARCHE step comes first and why?","Massive hemorrhage, because bleeding kills faster than any other problem."],
-    ["Where do you place a tourniquet?","2 to 3 inches above the wound, not over a joint."],
+    ["Where do you place a tourniquet?","2 to 3 inches above the wound, directly on the skin, not over a joint."],
     ["How tight should a tourniquet be?","Tight enough to stop the bleeding."],
     ["What do you write on a casualty after a tourniquet?","The time you applied it."],
-    ["What if one tourniquet does not stop the bleeding?","Put a second tourniquet next to the first."],
+    ["What if one tourniquet does not stop the bleeding?","Put a second tourniquet side by side with the first."],
     ["When do you pack a wound instead of using a tourniquet?","When the wound is where a tourniquet cannot go, such as the groin, neck, or armpit."],
     ["How long do you hold pressure after packing a wound?","At least 3 minutes."],
     ["How do you open an airway?","Chin lift, or a jaw thrust if a neck injury is suspected."],
@@ -714,7 +733,16 @@ const STUDY = [
       "Back azimuth: add 180 if the azimuth is under 180, subtract 180 if it is over 180.",
       "Grid azimuths come from the map. Magnetic azimuths come from the compass."
     ]},
-    {h:"Declination (grid and magnetic)", p:"Look at the declination diagram in the map margin. If magnetic north is to the right of grid north, converting grid to magnetic means subtract the angle, and magnetic to grid means add it. If magnetic north is to the left, converting grid to magnetic means add the angle, and magnetic to grid means subtract. Memory aid for grid to magnetic: Left Add, Right Subtract (LARS). Always sketch the diagram."},
+    {h:"Declination (grid and magnetic)", cols:["G-M angle","Magnetic to grid","Grid to magnetic"], rows:[
+      ["Easterly (magnetic north is to the right of grid north)","Add the G-M angle","Subtract the G-M angle"],
+      ["Westerly (magnetic north is to the left of grid north)","Subtract the G-M angle","Add the G-M angle"]
+    ]},
+    {h:"Checking a conversion", list:[
+      "Always sketch the declination diagram from the map margin before you convert.",
+      "If magnetic north is to the right of grid north, magnetic azimuths come out smaller than grid azimuths. If it is to the left, they come out larger.",
+      "If your answer goes below 0, add 360. If it goes above 360, subtract 360.",
+      "Check the answer against the sketch. A wrong sign can walk you in the wrong direction."
+    ]},
     {h:"Using the compass", list:[
       "Hold the compass level and away from metal, vehicles, and electronics.",
       "Set the azimuth, then turn your whole body until the needle sits in the orienting mark, and walk toward a landmark on that line.",
@@ -759,9 +787,11 @@ const STUDY = [
     ["What is an azimuth?","The angle measured clockwise from north, 0 to 360 degrees."],
     ["What is the azimuth of east, south, and west?","90, 180, and 270."],
     ["How do you find a back azimuth?","Add 180 if under 180, subtract 180 if over 180."],
-    ["Magnetic north is right of grid north. Grid to magnetic: add or subtract?","Subtract."],
-    ["Magnetic north is left of grid north. Grid to magnetic: add or subtract?","Add."],
-    ["What does LARS stand for?","Left Add, Right Subtract (grid to magnetic)."],
+    ["Magnetic north is right of grid north (easterly). Grid to magnetic: add or subtract?","Subtract."],
+    ["Magnetic north is left of grid north (westerly). Grid to magnetic: add or subtract?","Add."],
+    ["Easterly G-M angle. Magnetic to grid: add or subtract?","Add."],
+    ["Westerly G-M angle. Magnetic to grid: add or subtract?","Subtract."],
+    ["Westerly G-M angle. Grid to magnetic: add or subtract?","Add."],
     ["What is a pace count?","The number of double steps you take to cover 100 meters."],
     ["Does your pace count go up or down on a hill?","Up. It rises uphill, in rough ground, in the dark, and under load."],
     ["What is a handrail?","A long feature such as a road or stream that you follow."],
@@ -989,7 +1019,7 @@ const STUDY = [
     ]},
     {h:"Cover, low light, and no-shoots", list:[
       "From behind cover, expose as little of yourself as you can and shoot from the edge, not over the top.",
-      "In low light, identify the target before you light it, use the light in short bursts, and move after you light.",
+      "In low light, use the light to identify the target, and never shoot at something you have not positively identified. Use the light in short bursts, and move after you light, because the light shows where you are.",
       "Always identify the target before you shoot. A no-shoot target gets no shots.",
       "At a doorway, shoot from outside the frame as you open each part of the room."
     ]}
@@ -1008,8 +1038,8 @@ const STUDY = [
     ["What do you do if a weapon does not fire?","Tap the magazine, rack the action, and assess."],
     ["What do you do if the stoppage continues?","Take cover, lock the action open, and clear it."],
     ["Where do you shoot from behind cover?","From the edge, not over the top."],
-    ["What do you do first in low light?","Identify the target before you light it."],
-    ["How do you use a weapon light?","In short bursts, and move after you light."],
+    ["What must you do before you shoot in low light?","Use the light to positively identify the target."],
+    ["How do you use a weapon light?","In short bursts, and move after you light, because it shows where you are."],
     ["What do you do about a no-shoot target?","Fire no shots at it."]
    ]},
 
@@ -1020,7 +1050,7 @@ const STUDY = [
       "Add no more than about 10 percent to your weekly distance or load.",
       "Rest at least one day a week, and sleep.",
       "Look after your feet: dry socks, boots that fit, and treat hot spots right away.",
-      "Drink water before, during, and after, and learn the signs of heat illness: dizziness, confusion, nausea, and stopping sweating. Stop and get help.",
+      "Drink water before, during, and after, and learn the signs of heat illness: headache, dizziness, nausea, cramps, fainting, confusion, or very hot skin. Confusion or collapse is an emergency. Stop, cool the person right away (cold water, shade, wet cloths), and call for medical help.",
       "Never ruck or swim alone.",
       "Pain that sharpens or that is in a joint is a reason to stop, not to push through."
     ]},
@@ -1035,8 +1065,8 @@ const STUDY = [
    ],
    cards:[
     ["How much should you add to your weekly load?","No more than about 10 percent."],
-    ["What are the signs of heat illness?","Dizziness, confusion, nausea, and stopping sweating."],
-    ["What do you do if you see them?","Stop, cool the person down, and get help."],
+    ["What are the signs of heat illness?","Headache, dizziness, nausea, cramps, fainting, confusion, or very hot skin."],
+    ["What do you do if someone is confused or collapses in the heat?","Stop, cool them right away, and call for medical help."],
     ["How do you train for pull-ups if you cannot do one?","Slow negatives and band-assisted sets."],
     ["What do you add first in rucking, distance or weight?","Distance."],
     ["Should you ever ruck or swim alone?","No."]
@@ -1293,11 +1323,266 @@ const SKEY = "n9-study-v1";
 let sprog = {}; try { sprog = JSON.parse(localStorage.getItem(SKEY) || "{}"); } catch(e){}
 const saveS = () => { try { localStorage.setItem(SKEY, JSON.stringify(sprog)); } catch(e){} };
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/* ============ EXTRA CARDS, NEW DECKS, GENERATORS ============ */
+const EXTRA = {
+ sg1:[
+  ["Which line holds the grid of the pickup site?","Line 1."],
+  ["Which line gives your frequency and call sign?","Line 2."],
+  ["Which line says how urgent the evacuation is?","Line 3."],
+  ["Which line says whether a hoist or ventilator is needed?","Line 4."],
+  ["Which line says how many patients cannot walk?","Line 5."],
+  ["Which line tells the crew whether the area is safe?","Line 6."],
+  ["Which line tells the vehicle how to find you?","Line 7."],
+  ["Which line says if a patient is a civilian or military?","Line 8."],
+  ["Why might line 1 not be where the injury happened?","The vehicle may need a safer or clearer place to land or stop."],
+  ["Precedence A and B share which time limit?","2 hours."],
+  ["One casualty cannot walk and needs evacuation as soon as possible. Say lines 3 and 5.","Line 3: one Alpha. Line 5: one Lima."]
+ ],
+ sg2:[
+  ["What does 'Radio check' ask for?","A report of how well your signal is being received."],
+  ["What does 'I say again' mean?","I am repeating my message, for clarity or because you asked."],
+  ["What does 'Radio silence' mean?","Do not transmit unless there is an emergency or you are ordered to."],
+  ["What does 'Mayday' mean?","A distress call: someone is in grave danger and needs help right away."],
+  ["What should you do if you hear no reply?","Check your radio, try again, and move to the next PACE step if it still fails."],
+  ["Which word is used for the letter A?","Alfa. 'Alpha' is also widely used and understood."],
+  ["Why avoid names on the radio?","Anyone with a radio may be listening, so names can give away who and where you are."],
+  ["Why wait a second after pressing the button before speaking?","So the first word is not cut off."],
+  ["Which words end a message: 'over' or 'out'? When?","Over when you expect a reply. Out when you do not."],
+  ["Why say 'break' between lines of a report?","It lets the receiver write down each line and shows where one ends."]
+ ],
+ sg3:[
+  ["What does the I in MIST stand for?","Injuries found or suspected."],
+  ["What does the S in MIST stand for?","Signs and symptoms, such as breathing, pulse, and level of consciousness."],
+  ["Why send 'contact' before the full SALUTE report?","It warns everyone at once. The details follow when you can send them."],
+  ["What is a SITREP for?","To tell command what is happening now and what you need."],
+  ["What does 'splash' mean in a call for fire?","Rounds will land in about 5 seconds."],
+  ["What does 'shot' mean in a call for fire?","The round or rounds have been fired."],
+  ["What does 'repeat' mean in fire support?","Fire the same mission again."],
+  ["Which MIST item tells the medic what to look for?","Mechanism of injury."],
+  ["Who reads back a call for fire?","The fire direction center. The observer corrects any error."]
+ ],
+ sg4:[
+  ["What is the first thing to check before you go to a casualty?","That the area is safe for you."],
+  ["What does the E in MARCHE stand for?","Everything else: other injuries, splints, pain, and keeping the casualty warm."],
+  ["Where do you put a tourniquet if you cannot find the wound or are under fire?","High and tight over the clothing, then move to cover."],
+  ["Why tighten a tourniquet until the bleeding stops?","A loose tourniquet can make bleeding worse."],
+  ["How do you apply direct pressure?","Press firmly on the wound with a clean dressing and do not lift it to look."],
+  ["Do you remove an object stuck in a wound?","No. Pad around it and leave it in place."],
+  ["Do you give food or drink to a casualty who is not fully alert?","No."],
+  ["What do you do for a suspected neck or spine injury?","Keep the head and neck still and do not move the casualty unless they are in danger."],
+  ["What if a chest seal and the breathing gets worse?","Lift or remove the seal so air can escape, reassess, and get a trained medic."],
+  ["Which care level is covered by a Stop the Bleed or Red Cross course?","Hands-on training, which this deck does not replace."]
+ ],
+ sg5:[
+  ["What is an easting?","The number on a vertical grid line. It is read first, left to right."],
+  ["What is a northing?","The number on a horizontal grid line. It is read second, bottom to top."],
+  ["Which is more precise, a 6-digit or an 8-digit grid?","The 8-digit grid, to within 10 meters."],
+  ["What is a ridge?","A line of high ground with lower ground on both sides."],
+  ["What is a valley?","Low ground between higher ground. Its contours form a V or U pointing uphill."],
+  ["What color shows water on a standard topographic map?","Blue."],
+  ["What color are contour lines on a standard topographic map?","Brown."],
+  ["What color shows vegetation on a standard topographic map?","Green."],
+  ["What are the three norths?","True north, magnetic north, and grid north."],
+  ["What is the G-M angle?","The angle between grid north and magnetic north."],
+  ["Where do you find the declination diagram?","In the margin of the map."],
+  ["Why keep a compass away from metal and electronics?","They pull the needle off and give a wrong reading."]
+ ],
+ sg6:[
+  ["What is the fatal funnel?","The doorway, where you are most exposed, so you cross it quickly."],
+  ["What is a rally point?","A place chosen ahead of time where the team regroups if it is separated."],
+  ["What does a head count confirm?","That everyone is accounted for."],
+  ["Why keep about 10 meters between operators in the open?","So one threat cannot hit the whole team at once."],
+  ["What is the difference between cover and concealment?","Cover stops rounds. Concealment only hides you."],
+  ["What do you check when you get to the next cover?","Your sector, your teammates, and your ammunition."]
+ ],
+ sg7:[
+  ["Why issue a warning order early?","So the team can prepare while you finish planning."],
+  ["What is intent?","What the mission must achieve, so people can adapt if the plan fails."],
+  ["Who is in command if the leader is hit?","The next person in the chain of command named in the order."],
+  ["In an after-action review, what does 'sustain' mean?","Keep doing what worked."],
+  ["In an after-action review, what does 'fix' or 'improve' mean?","Change what did not work and say how."],
+  ["Why do a back-brief?","It shows the leader that everyone understood the plan."]
+ ],
+ sg8:[
+  ["What does 'imminent' mean?","About to happen right now."],
+  ["Is a threat to property enough for deadly force?","No. Deadly force is for a threat to life."],
+  ["What do you do right after force is used?","Stop, give first aid, call for help, secure the scene, and report."],
+  ["Why give a warning before force when you can?","It gives the person a chance to comply."],
+  ["How is a use of force judged?","By what a reasonable person would do with what you knew at that moment."],
+  ["What do you do if the situation changes after you decide?","Reassess and change the plan, including stopping."]
+ ],
+ sg9:[
+  ["What is the first thing you do when handed a weapon?","Check that it is clear."],
+  ["Where do you point the muzzle during a stoppage?","Downrange, with your finger off the trigger."],
+  ["What are the six marksmanship fundamentals?","Stance, grip, sight alignment, sight picture, breathing, and trigger press."],
+  ["Why wear eye and ear protection?","Rounds, debris, and noise can permanently injure eyes and hearing."],
+  ["What is the low ready position?","Muzzle angled down and away from teammates, finger off the trigger, ready to raise."],
+  ["How do you treat a weapon on a cold range?","Cleared, and no one fires or loads without a command."]
+ ],
+ sg10:[
+  ["What do you need before runs, rucks, and swims?","Medical clearance."],
+  ["Why swim only with a lifeguard present?","Swimming is the event most likely to go wrong without anyone noticing."],
+  ["How should you load a ruck?","Heavy items high and close to your back."],
+  ["What is a strict pull-up?","Start from a dead hang, chin over the bar, no kipping or swinging."],
+  ["What do you do about a hot spot on your foot?","Stop and cover it before it becomes a blister."],
+  ["How much rest between events does the FBI physical fitness test allow?","Up to 5 minutes."]
+ ]
+};
+
+const NEWDECKS = [
+ { id:"sg11", code:"SG.11", title:"Glossary & Acronyms", quals:"All qualifications",
+   blurb:"The short words and abbreviations used across every deck. If you meet a term you do not know, look it up here.",
+   ref:[{h:"Terms", cols:["Term","Meaning"], rows:[
+     ["AAR","After-action review: a team talk about what happened and why, so the team improves."],
+     ["AO","Area of operations: the ground a unit is responsible for."],
+     ["CASEVAC","Casualty evacuation in any available vehicle."],
+     ["EPW","Enemy prisoner of war."],
+     ["FDC","Fire direction center: gets the call for fire and sends orders to the guns."],
+     ["G-M angle","The angle between grid north and magnetic north."],
+     ["HRT","FBI Hostage Rescue Team."],
+     ["LZ","Landing zone: a place for helicopters to land."],
+     ["MARCHE","Massive hemorrhage, Airway, Respiration, Circulation, Head/Hypothermia, Everything else."],
+     ["MEDEVAC","Evacuation in a dedicated medical vehicle with medical staff."],
+     ["MIST","Mechanism, Injuries, Signs and symptoms, Treatment."],
+     ["NTOA","National Tactical Officers Association: a training body for police tactical teams."],
+     ["OODA","Observe, Orient, Decide, Act."],
+     ["OP","Observation post: a place to watch an area."],
+     ["OPORD","Operation order: the five-paragraph order."],
+     ["OPSEC","Operations security: protecting information that could help an enemy."],
+     ["PACE","Primary, Alternate, Contingency, Emergency: a communication plan."],
+     ["PZ","Pickup zone: where people or casualties are picked up."],
+     ["ROE","Rules of engagement: limits on when and how force may be used."],
+     ["RP","Rally point: a place chosen ahead of time to regroup."],
+     ["SALUTE","Size, Activity, Location, Unit, Time, Equipment."],
+     ["SITREP","Situation report."],
+     ["SOP","Standard operating procedure: the usual way a task is done."],
+     ["SWAT","Special Weapons and Tactics."],
+     ["TCCC","Tactical Combat Casualty Care: the standard for care in combat."],
+     ["TOT","Time on target: guns fire so all rounds land at the same moment."],
+     ["WARNO","Warning order: an early notice of a mission."]
+   ]}],
+   cards:[]
+ },
+ { id:"sg12", code:"SG.12", title:"Posts, Perimeters & Checkpoints", quals:"NQ.M1, NQ.M3, NQ.T1, NQ.L2",
+   blurb:"How a small team watches a place and controls who comes near it. These are defensive basics. Every one of them uses the force rules in SG.8.",
+   ref:[
+    {h:"Posts and sentries", list:[
+      "A post watches one sector. Every person on a post knows their sector, their orders, and who to call.",
+      "Hand over a post with a brief: what you saw, what changed, the orders, and the radio check.",
+      "Report what you see with SALUTE (SG.3) and write each report and its time in a log.",
+      "Stay awake and alert. Rotate often. Tired sentries miss things."
+    ]},
+    {h:"Perimeter", list:[
+      "Spread positions so each covers a sector and the sectors overlap, with no gaps.",
+      "Choose cover that stops rounds, not just concealment that hides you.",
+      "Keep light, noise, and movement low after dark.",
+      "Stand-to: the whole team is ready at first and last light, when attacks are most likely.",
+      "Keep a rest plan so part of the team is always awake."
+    ]},
+    {h:"Challenge and password", p:"A challenge and password is a spoken pair that proves a person belongs. One side asks, and the other must give the agreed answer. Change it often, and never say it on an open radio."},
+    {h:"Checkpoints (safe lane rules)", list:[
+      "Use signs, lights, and barriers so drivers see the checkpoint early and slow down.",
+      "Keep the searchers and the cover team separate. One person talks to the driver and the rest cover.",
+      "Nobody stands in the path of a moving vehicle.",
+      "Use the force ladder from SG.8: shout, show, shove, shoot. Shoot only for a threat to life.",
+      "Have a plan to stop the checkpoint, call for help, and withdraw."
+    ]}
+   ],
+   cards:[
+    ["What does a post watch?","One sector."],
+    ["What goes in a post handover brief?","What you saw, what changed, the orders, and the radio check."],
+    ["How do you report what you see at a post?","With a SALUTE report, and log it with the time."],
+    ["What is stand-to?","The whole team is ready at first and last light."],
+    ["Why do sectors overlap in a perimeter?","So there are no gaps between positions."],
+    ["What is the difference between cover and concealment?","Cover stops rounds. Concealment only hides you."],
+    ["What is a challenge and password?","A spoken pair: one side asks, and the other gives the agreed answer."],
+    ["Should you say the password on an open radio?","No."],
+    ["Why have a rest plan?","So part of the team is always awake and alert."],
+    ["Why use signs and lights at a checkpoint?","So drivers see it early and slow down."],
+    ["Why separate searchers from the cover team at a checkpoint?","So someone is always watching while others search."],
+    ["Where must nobody stand at a checkpoint?","In the path of a moving vehicle."],
+    ["When may a checkpoint team use deadly force?","Only for a threat to life, when nothing less will work."],
+    ["What do you need to have ready at a checkpoint?","A plan to stop it, call for help, and withdraw."]
+   ]
+ }
+];
+NEWDECKS[0].cards = NEWDECKS[0].ref[0].rows.map(r => [`What does ${r[0]} mean?`, r[1]]);
+
+/* ---- random question generators: each returns {q, a, w:[wrong answers]} ---- */
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const uniq = (a, right, n) => shuffle([...new Set(a.filter(x => x !== right))]).slice(0, n);
+const NUMW = ["zero","one","two","three","four","five","six","seven","eight","niner"];
+const sayDigits = s => s.split("").map(c => c === "." ? "point" : NUMW[+c]).join(" ");
+const digitStr = (n, minNine) => { let s = ""; for (let i = 0; i < n; i++) s += rnd(0, 9); if (minNine && !s.includes("9")) { const p = rnd(0, n - 1); s = s.slice(0, p) + "9" + s.slice(p + 1); } return s; };
+const wrongDigits = (s, sep) => { const out = new Set(); let t = 0; while (out.size < 3 && t++ < 40) { const arr = s.split(""); const p = rnd(0, arr.length - 1); if (arr[p] === ".") continue; let c; do { c = String(rnd(0, 9)); } while (c === arr[p]); arr[p] = c; out.add(sayDigits(arr.join(""))); } return [...out]; };
+const PHON = ["Alfa","Bravo","Charlie","Delta","Echo","Foxtrot","Golf","Hotel","India","Juliett","Kilo","Lima","Mike","November","Oscar","Papa","Quebec","Romeo","Sierra","Tango","Uniform","Victor","Whiskey","X-ray","Yankee","Zulu"];
+const LET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const wrap = n => ((n % 360) + 360) % 360;
+const pad3 = n => String(n).padStart(3, "0");
+const NW = ["zero","one","two","three","four","five","six","seven"];
+const CAP = s => s[0].toUpperCase() + s.slice(1);
+
+const LINECODES = {
+  3:{ A:"Urgent", B:"Urgent-Surgical", C:"Priority", D:"Routine", E:"Convenience" },
+  4:{ A:"None", B:"Hoist", C:"Extraction equipment", D:"Ventilator" },
+  6:{ N:"No enemy in the area", P:"Possibly enemy in the area", E:"Enemy in the area, approach with caution", X:"Enemy in the area, armed escort required" },
+  7:{ A:"Panels", B:"Pyrotechnic signal", C:"Smoke signal", D:"None", E:"Other" },
+  8:{ A:"US military", B:"US civilian", C:"Non-US military", D:"Non-US civilian", E:"Enemy prisoner of war" }
+};
+const SAL = { S:"Size: how many", A:"Activity: what they are doing", L:"Location: where they are", U:"Unit: who they are", T:"Time: when you saw them", E:"Equipment: weapons, vehicles, gear" };
+const MST = { M:"Mechanism of injury", I:"Injuries", S:"Signs and symptoms", T:"Treatment given" };
+const MAR = { M:"Massive hemorrhage", A:"Airway", R:"Respiration", C:"Circulation", H:"Head injury and Hypothermia", E:"Everything else" };
+const letterQ = (name, map) => () => { const k = pick(Object.keys(map)); return { q:`In ${name}, what does '${k}' stand for?`, a:map[k], w:uniq(Object.keys(map).map(x => map[x]), map[k], 3) }; };
+const orderQ = (what, list) => () => { const n = rnd(0, list.length - 1); return { q:`${what} number ${n + 1}?`, a:list[n], w:uniq(list, list[n], 3) }; };
+
+const GEN = {
+ sg1:[
+  () => { const k = pick([3,4,6,7,8]), c = pick(Object.keys(LINECODES[k])); return { q:`9-line, line ${k}: what does code ${c} mean?`, a:LINECODES[k][c], w:uniq(Object.values(LINECODES[k]), LINECODES[k][c], 3) }; },
+  () => { const k = pick([3,4,6,7,8]), c = pick(Object.keys(LINECODES[k])); const codes = Object.keys(LINECODES[k]); return { q:`9-line, line ${k}: which code means '${LINECODES[k][c]}'?`, a:c, w:uniq(codes, c, 3) }; },
+  () => { const l = rnd(1, 4), a = rnd(1, 3); const right = `${CAP(NW[l])} Lima, ${NW[a]} Alpha`; return { q:`${l} patients cannot walk and ${a} can walk. How do you send line 5?`, a:right, w:uniq([`${CAP(NW[a])} Lima, ${NW[l]} Alpha`, `${CAP(NW[l])} Alpha, ${NW[a]} Lima`, `${CAP(NW[l + a])} Lima`, `${CAP(NW[l])} Lima, ${NW[a + 1]} Alpha`], right, 3) }; },
+  () => { const u = rnd(1, 3), p = rnd(1, 3); const right = `${CAP(NW[u])} Alpha, ${NW[p]} Charlie`; return { q:`${u} urgent patients and ${p} priority patients. How do you send line 3?`, a:right, w:uniq([`${CAP(NW[u])} Charlie, ${NW[p]} Alpha`, `${CAP(NW[u])} Bravo, ${NW[p]} Charlie`, `${CAP(NW[p])} Alpha, ${NW[u]} Charlie`, `${CAP(NW[u])} Alpha, ${NW[p]} Delta`], right, 3) }; },
+  () => { const g = digitStr(4, true) + " " + digitStr(4, false); const right = "Line one, grid " + sayDigits(g.split(" ")[0]) + ", " + sayDigits(g.split(" ")[1]) + "."; const wr = wrongDigits(g.replace(" ", "")); return { q:`Say line 1 for a pickup at grid ${g}.`, a:right, w:wr.map(x => "Line one, grid " + x.split(" ").slice(0, 4).join(" ") + ", " + x.split(" ").slice(4).join(" ") + ".") }; },
+  () => { const t = pick([["C","4 hours"],["D","24 hours"]]); const right = `${t[0]} (${LINECODES[3][t[0]]})`; return { q:`Which precedence is for evacuation within ${t[1]}?`, a:right, w:["A (Urgent)","B (Urgent-Surgical)","E (Convenience)", t[0] === "C" ? "D (Routine)" : "C (Priority)"].slice(0, 3) }; }
+ ],
+ sg2:[
+  () => { const s = digitStr(rnd(4, 6), true); return { q:`How do you say ${s} on the radio?`, a:sayDigits(s), w:wrongDigits(s) }; },
+  () => { const a = digitStr(4, true), b = digitStr(4, false); const right = sayDigits(a) + ", " + sayDigits(b); return { q:`How do you say grid ${a} ${b} on the radio?`, a:right, w:wrongDigits(a + b).map(x => x.split(" ").slice(0, 4).join(" ") + ", " + x.split(" ").slice(4).join(" ")) }; },
+  () => { const t = pad3(rnd(0, 23)).slice(1) + pad3(rnd(0, 59)).slice(1); const right = sayDigits(t) + " hours"; return { q:`How do you say ${t} (24-hour time) on the radio?`, a:right, w:wrongDigits(t).map(x => x + " hours") }; },
+  () => { const f = rnd(30, 88) + "." + rnd(0, 9); return { q:`How do you say a frequency of ${f} on the radio?`, a:sayDigits(f), w:wrongDigits(f) }; },
+  () => { const w = Array.from({ length: 3 }, () => pick(LET.split(""))); const right = w.map(c => PHON[LET.indexOf(c)]).join(", "); const wr = new Set(); while (wr.size < 3) { const i = rnd(0, 2); const c = pick(LET.split("")); const arr = w.map(x => x); arr[i] = c; const t = arr.map(x => PHON[LET.indexOf(x)]).join(", "); if (t !== right) wr.add(t); } return { q:`Spell ${w.join("")} in the phonetic alphabet.`, a:right, w:[...wr] }; },
+  () => { const i = rnd(0, 25); return { q:`Which letter does '${PHON[i]}' stand for?`, a:LET[i], w:uniq(LET.split(""), LET[i], 3) }; },
+  () => { const i = rnd(0, 25); return { q:`Which phonetic word stands for the letter ${LET[i]}?`, a:PHON[i], w:uniq(PHON, PHON[i], 3) }; }
+ ],
+ sg3:[ letterQ("SALUTE", SAL), letterQ("MIST", MST),
+  orderQ("In a call for fire, which element is", ["Observer identification","Warning order","Target location","Target description","Method of engagement","Method of fire and control"]),
+  () => { const t = rnd(1, 3); const r = [["Observer identification and warning order"],["Target location"],["Target description, method of engagement, and method of fire and control"]]; const right = r[t - 1][0]; return { q:`What is in transmission ${t} of a call for fire?`, a:right, w:uniq(r.map(x => x[0]).concat(["Corrections and end of mission"]), right, 3) }; } ],
+ sg4:[ letterQ("MARCHE", MAR), orderQ("In MARCHE, which step is", Object.values(MAR)) ],
+ sg5:[
+  () => { const az = rnd(0, 359); const right = pad3(wrap(az + 180)); return { q:`Your azimuth to a point is ${az} degrees. What is the back azimuth?`, a:right, w:uniq([pad3(wrap(az + 90)), pad3(wrap(az - 90)), pad3(az), pad3(wrap(az + 170)), pad3(wrap(360 - az))], right, 3) }; },
+  () => { const ang = rnd(2, 18), east = Math.random() < .5, mag = rnd(20, 330); const right = pad3(wrap(mag + (east ? ang : -ang))); return { q:`The G-M angle is ${ang} degrees ${east ? "easterly" : "westerly"}. Your magnetic azimuth is ${mag}. What is the grid azimuth?`, a:right, w:uniq([pad3(wrap(mag + (east ? -ang : ang))), pad3(mag), pad3(wrap(mag + 2 * ang)), pad3(wrap(mag - 2 * ang))], right, 3) }; },
+  () => { const ang = rnd(2, 18), east = Math.random() < .5, grid = rnd(20, 330); const right = pad3(wrap(grid + (east ? -ang : ang))); return { q:`The G-M angle is ${ang} degrees ${east ? "easterly" : "westerly"}. The grid azimuth from the map is ${grid}. What magnetic azimuth do you set on the compass?`, a:right, w:uniq([pad3(wrap(grid + (east ? ang : -ang))), pad3(grid), pad3(wrap(grid + 2 * ang)), pad3(wrap(grid - 2 * ang))], right, 3) }; },
+  () => { const sc = pick([[25000, 250],[50000, 500]]), cm = rnd(2, 14); const m = cm * sc[1]; const fmt = v => v >= 1000 ? (v / 1000) + " km" : v + " m"; const right = fmt(m); return { q:`On a 1:${sc[0].toLocaleString("en-US")} map, ${cm} cm is how far on the ground?`, a:right, w:uniq([fmt(cm * (sc[1] === 250 ? 500 : 250)), fmt(cm * 100), fmt(cm * sc[1] * 2), fmt(cm * sc[1] / 2 + 100)], right, 3) }; },
+  () => { const pc = rnd(55, 70), d = rnd(2, 12) * 100; const right = String(pc * d / 100); return { q:`Your pace count is ${pc} double steps per 100 meters. How many double steps to go ${d} meters?`, a:right + " double steps", w:uniq([String(pc * d / 100 + pc), String(pc * d / 100 - pc), String(pc * d / 10), String(d)], right, 3).map(x => x + " double steps") }; },
+  () => { const ci = pick([5, 10, 20]), base = pick([100, 200, 300, 500]), k = rnd(2, 6); const right = base + k * ci; return { q:`The contour interval is ${ci} m. You are ${k} contour lines above the ${base} m line. What is your elevation?`, a:right + " m", w:uniq([base + (k + 1) * ci, base + (k - 1) * ci, base + k * 5 + ci, base - k * ci], right, 3).map(x => x + " m") }; },
+  () => { const az = rnd(0, 359), t = pick([[90, "turn right 90 degrees"],[-90, "turn left 90 degrees"],[180, "do an about-face"]]); const right = pad3(wrap(az + t[0])); return { q:`You face azimuth ${pad3(az)} and ${t[1]}. What is your new azimuth?`, a:right, w:uniq([pad3(wrap(az - t[0])), pad3(wrap(az + 45)), pad3(wrap(az + 270)), pad3(az)], right, 3) }; }
+ ],
+ sg7:[ orderQ("The troop leading steps: which is step", ["Receive the mission","Issue a warning order","Make a tentative plan","Start movement","Reconnoiter","Complete the plan","Issue the order","Supervise"]),
+  orderQ("The five-paragraph order: which paragraph is", ["Situation","Mission","Execution","Sustainment","Command and signal"]) ],
+ sg10:[
+  () => { const p = pick([10, 12, 13, 15, 18, 20]), mi = rnd(3, 12); const tot = p * mi, f = n => Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0") + ":00"; const right = f(tot); return { q:`At ${p} minutes per mile, how long does ${mi} miles take?`, a:right, w:uniq([f(tot + p), f(tot - p), f(tot + 2 * p), f(tot + 10)], right, 3) }; },
+  () => { const x = pick([10, 15, 20, 25, 30, 40]); const inc = x / 10; const right = `${x + inc} miles`; return { q:`Last week you rucked ${x} miles. What is the most you should add this week, at about 10 percent?`, a:`Up to ${right} total`, w:uniq([`${x * 2} miles`, `${x + 2 * inc} miles`, `${x + 5} miles`, `${x + inc * 3} miles`], right, 3).map(v => `Up to ${v} total`) }; }
+ ]
+};
+const genOne = id => { const g = GEN[id]; return g ? pick(g)() : null; };
+const genSet = (id, n) => { const g = GEN[id]; if (!g) return []; const out = [], seen = new Set(); let t = 0; while (out.length < n && t++ < n * 8) { const f = g[out.length % g.length]; const q = (t % 2 ? pick(g) : f)(); if (!seen.has(q.q)) { seen.add(q.q); out.push(q); } } return out; };
+/* ============ END EXTRA ============ */
+
 function decks(){
   const cards = [];
   Object.values(QUALS).forEach(set => set.sections.forEach(sec => sec.drills.forEach(d =>
     cards.push([`${sec.code} ${d.n}${d.extra ? " (extra credit)" : ""}: what is the standard?`, (d.c ? d.c + " " : "") + d.t]))));
-  return STUDY.concat([{ id:"sgq", code:"SG.Q", title:"Qualification Standards", quals:"All qualifications",
+  return STUDY.map(d => EXTRA[d.id] ? Object.assign({}, d, { cards:d.cards.concat(EXTRA[d.id]) }) : d).concat(NEWDECKS).concat([{ id:"sgq", code:"SG.Q", title:"Qualification Standards", quals:"All qualifications",
     blurb:"Every drill in every qualification, as a question and its exact standard. Use the flashcards to learn the pass marks.",
     ref:[{ h:"All standards", cols:["Drill","Standard"], rows:cards }], cards }]);
 }
@@ -1322,7 +1607,7 @@ function refHtml(d){
 function studyDeck(id){
   const d = decks().find(x => x.id === id);
   if (!d) return studyIndex();
-  const mc = d.cards.filter(c => c[1].length <= 95).length >= 4;
+  const mc = GEN[d.id] || d.cards.filter(c => c[1].length <= 95).length >= 4;
   return `${crumbs([["Home","#/home"],["Study Guide","#/study"],[d.code]])}
   <p class="eyebrow">// Study // ${esc(d.quals)}</p>
   <h1>${esc(d.title)} <span class="tag">${d.code}</span></h1>${rule}
@@ -1336,31 +1621,34 @@ function wireStudy(id){
   const segs = app.querySelectorAll(".segs button");
   const mark = m => segs.forEach(b => b.classList.toggle("on", b.dataset.m === m));
   const known = () => (sprog[id] = sprog[id] || {});
+  const base = d.cards.length;
+  let extra = genSet(id, 10).map(g => [g.q, g.a]), all = d.cards.concat(extra), xk = {};
+  const isK = i => i >= base ? xk[i] : known()[i];
   segs.forEach(b => b.addEventListener("click", () => { mark(b.dataset.m); ({ ref, cards, quiz })[b.dataset.m](); }));
 
   function ref(){ body.innerHTML = refHtml(d); }
 
   function cards(order, pos){
     const k = known();
-    if (!order) { const unk = d.cards.map((_, i) => i).filter(i => !k[i]); order = shuffle(unk); pos = 0; }
-    const n = d.cards.length, nk = Object.keys(k).filter(i => k[i]).length;
+    if (!order) { const unk = all.map((_, i) => i).filter(i => !isK(i)); order = shuffle(unk); pos = 0; }
+    const n = all.length, nk = all.filter((_, i) => isK(i)).length;
     if (!order.length) {
       body.innerHTML = `<div class="callout cut"><b>All ${n} cards known.</b> Take the quiz, or start over.</div>
         <div class="btnrow"><button class="linkbtn" id="restart">Start over</button></div>`;
-      body.querySelector("#restart").onclick = () => { sprog[id] = {}; saveS(); cards(); };
+      body.querySelector("#restart").onclick = () => { sprog[id] = {}; saveS(); extra = genSet(id, 10).map(g => [g.q, g.a]); all = d.cards.concat(extra); xk = {}; cards(); };
       return;
     }
     const ci = order[pos];
     let flipped = false;
     body.innerHTML = `<div class="prog"><span>${nk} / ${n} known</span><div class="bar"><i style="width:${100 * nk / n}%"></i></div></div>
-      <div class="fcard cut" id="fc" tabindex="0" role="button" aria-label="Show the answer"><span class="side" id="side">Question ${pos + 1} of ${order.length}</span><div class="fq">${lk(d.cards[ci][0])}</div><div class="fa" id="fa" hidden>${lk(d.cards[ci][1])}</div></div>
-      <p class="hint" id="hint">Tap the card to see the answer.</p>
+      <div class="fcard cut" id="fc" tabindex="0" role="button" aria-label="Show the answer"><span class="side" id="side">Question ${pos + 1} of ${order.length}</span><div class="fq">${lk(all[ci][0])}</div><div class="fa" id="fa" hidden>${lk(all[ci][1])}</div></div>
+      <p class="hint" id="hint">Tap the card to see the answer.${extra.length ? " Includes " + extra.length + " fresh cards made up for this session." : ""}</p>
       <div class="btnrow" id="fb" hidden><button class="linkbtn" id="miss">Missed it</button><button class="linkbtn go" id="got">Got it</button></div>`;
     const flip = () => { if (flipped) return; flipped = true; body.querySelector("#fa").hidden = false; body.querySelector("#fb").hidden = false; body.querySelector("#hint").hidden = true; body.querySelector("#side").textContent = "Answer"; };
     body.querySelector("#fc").addEventListener("click", flip);
     body.querySelector("#fc").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
     const next = ok => {
-      if (ok) known()[ci] = 1; else delete known()[ci];
+      if (ci >= base) { if (ok) xk[ci] = 1; else delete xk[ci]; } else { if (ok) known()[ci] = 1; else delete known()[ci]; }
       saveS();
       let o = order.slice(), p = pos + 1;
       if (!ok) o.push(ci);
@@ -1373,7 +1661,10 @@ function wireStudy(id){
 
   function quiz(){
     const pool = d.cards.filter(c => c[1].length <= 95);
-    const qs = shuffle(pool).slice(0, 10);
+    const gens = genSet(id, 10).map(g => ({ q:g.q, a:g.a, w:g.w }));
+    const nGen = gens.length ? Math.min(5, gens.length) : 0;
+    const stat = shuffle(pool).slice(0, 10 - nGen).map(c => ({ q:c[0], a:c[1], w:null }));
+    const qs = shuffle(stat.concat(gens.slice(0, nGen)));
     let i = 0, score = 0; const missed = [];
     const ask = () => {
       if (i >= qs.length) {
@@ -1384,16 +1675,16 @@ function wireStudy(id){
         return;
       }
       const q = qs[i];
-      const others = shuffle([...new Set(pool.map(c => c[1]).filter(a => a !== q[1]))]).slice(0, 3);
-      const opts = shuffle([q[1], ...others]);
+      const others = (q.w && q.w.length >= 3 ? q.w : shuffle([...new Set(pool.map(c => c[1]).filter(a => a !== q.a))])).slice(0, 3);
+      const opts = shuffle([q.a, ...others]);
       body.innerHTML = `<div class="prog"><span>Question ${i + 1} of ${qs.length}</span><div class="bar"><i style="width:${100 * i / qs.length}%"></i></div></div>
-        <p class="qq">${lk(q[0])}</p>
+        <p class="qq">${lk(q.q)}</p>
         <div class="opts">${opts.map((o, n) => `<button class="opt" data-n="${n}">${lk(o)}</button>`).join("")}</div>
         <div id="fbk"></div>`;
       body.querySelectorAll(".opt").forEach((b, n) => b.addEventListener("click", () => {
-        body.querySelectorAll(".opt").forEach((x, m) => { x.disabled = true; if (opts[m] === q[1]) x.classList.add("right"); });
-        const ok = opts[n] === q[1];
-        if (ok) score++; else { b.classList.add("wrong"); missed.push(q); }
+        body.querySelectorAll(".opt").forEach((x, m) => { x.disabled = true; if (opts[m] === q.a) x.classList.add("right"); });
+        const ok = opts[n] === q.a;
+        if (ok) score++; else { b.classList.add("wrong"); missed.push([q.q, q.a]); }
         body.querySelector("#fbk").innerHTML = `<p class="hint">${ok ? "Correct." : "Not quite. The right answer is highlighted."}</p><div class="btnrow"><button class="linkbtn go" id="nx">${i + 1 >= qs.length ? "See score" : "Next"}</button></div>`;
         body.querySelector("#nx").onclick = () => { i++; ask(); };
       }));
