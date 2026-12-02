@@ -256,3 +256,21 @@ body.ri .segs button.on{background:rgba(58,150,255,.14)}
 .pipe .pwhen{flex:1 1 100%;order:3;text-align:left;padding-left:72px;line-height:1.5;letter-spacing:.08em;overflow-wrap:anywhere}
 @media(max-width:560px){.pipe .pwhen{display:block;padding-left:0;font-size:.64rem}}
 .unit.noimg{grid-template-columns:1fr}
+
+/* ---------- QR code block ---------- */
+.qr{display:flex;align-items:center;gap:18px;margin:16px 0;padding:14px;background:rgba(255,255,255,.045);border-left:2px solid var(--o);--c:12px}
+.qrbox{flex:none;width:150px;height:150px;background:#fff;padding:6px;box-sizing:border-box}
+.qrbox svg{display:block;width:100%;height:100%}
+.qr figcaption{display:grid;gap:6px;min-width:0}
+.qr figcaption b{font:800 .8rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+.qr figcaption span{font:600 .72rem/1.4 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:480px){.qr{flex-direction:column;align-items:flex-start}.qrbox{width:190px;height:190px}}
+
+/* ---------- install banner ---------- */
+.install{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:560px;margin:0 auto;z-index:50;display:flex;align-items:center;gap:12px;padding:12px 44px 12px 14px;background:rgba(15,17,20,.96);color:var(--text);border:1px solid var(--o);border-left-width:4px;--c:12px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.install>div{display:grid;gap:3px;min-width:0;font-size:.88rem;line-height:1.35}
+.install b{font:800 .72rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+.install span b{font:800 inherit;letter-spacing:0;text-transform:none;color:var(--text)}
+.install .shr{display:inline-block;border:1px solid var(--muted);padding:0 5px;border-radius:4px;font-size:.8rem}
+.install .igo{flex:none;min-height:44px;padding:0 16px;background:var(--o);color:#0b0d10;border:0;font:800 .74rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.install .ix{position:absolute;top:2px;right:4px;width:40px;height:40px;background:transparent;border:0;color:var(--muted);font-size:1.5rem;cursor:pointer}
