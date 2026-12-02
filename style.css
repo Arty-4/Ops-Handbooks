@@ -250,22 +250,9 @@ body.ri .segs button.on{background:rgba(58,150,255,.14)}
 .opt:disabled{cursor:default;color:var(--text)}
 .tile.wide .go span:first-child{font-size:.62rem;letter-spacing:.12em}
 
-/* ---------- CEF Raiders theme: near-black + muted olive/tan ---------- */
-body.cef{
-  --o:#b3a56c; --o-hi:#cdbf86; --o-lo:#8a7f4e;
-  --ink:#0d0e0a; --bg:#0d0e0a; --panel:#171811; --panel2:#20221a; --line:#3a3c2e;
-  --text:#ece8da; --muted:#a5a08c; --tabon:#14150f; --gridline:transparent;
-  background:#0b0c09;
-}
-body.cef::before{background:url(img/cef-bg.jpg) 50% 30%/cover no-repeat}
-body.cef::after{background:linear-gradient(180deg,rgba(9,10,7,.55),rgba(9,10,7,.7) 45%,rgba(9,10,7,.88))}
-body.cef strong{color:var(--o)}
-body.cef .top{border-bottom-color:rgba(179,165,108,.3)}
-body.cef .hazard{background:repeating-linear-gradient(135deg,#b3a56c 0 12px,#1a1b13 12px 24px)}
-body.cef #app{background:rgba(14,15,10,.76);border-left-color:rgba(179,165,108,.85)}
-body.cef .tile:hover,body.cef .tile:active{background:rgba(179,165,108,.14)}
-body.cef .drill.done{background:rgba(179,165,108,.12)}
-body.cef .segs button.on{background:rgba(179,165,108,.14)}
-body.cef .passbox{background:rgba(179,165,108,.07)}
-body.cef .mark{background:#fff}
-body.cef .mark img{width:100%;height:100%;object-fit:contain}
+/* ---------- list rows: put long subtitles on their own line, never overlap ---------- */
+.pipe{flex-wrap:wrap;row-gap:4px}
+.pipe .ptitle{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.pipe .pwhen{flex:1 1 100%;order:3;text-align:left;padding-left:72px;line-height:1.5;letter-spacing:.08em;overflow-wrap:anywhere}
+@media(max-width:560px){.pipe .pwhen{display:block;padding-left:0;font-size:.64rem}}
+.unit.noimg{grid-template-columns:1fr}

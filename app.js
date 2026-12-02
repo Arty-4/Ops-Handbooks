@@ -1192,19 +1192,17 @@ function updateProgress(k){
 // ---- Rhodes Island (The Cassandra Initiative) ----
 const SITES = {
   n9: { title:"November-9", sub:"CABAL Special Team // Unit Handbook", mark:"", est:"Established in 2024" },
-  ri: { title:"The Cassandra Initiative", sub:"Rhodes Island // CABAL Tactical International", mark:'<img src="img/rook.png" alt="">', est:"Established in 2020" },
-  cef: { title:"CEF Raiders", sub:"Contingency Expeditionary Force // Rhodes Island", mark:'<img src="img/cef.png" alt="">', est:"Contingency Expeditionary Force" }
+  ri: { title:"The Cassandra Initiative", sub:"Rhodes Island // CABAL Tactical International", mark:'<img src="img/rook.png" alt="">', est:"Established in 2020" }
 };
 function setSite(k){
   const x = SITES[k];
   document.getElementById("ttl-b").textContent = x.title;
   document.getElementById("ttl-s").textContent = x.sub;
   const mk = document.getElementById("mark"); mk.innerHTML = x.mark; mk.style.display = x.mark ? "" : "none";
-  document.title = k === "ri" ? "Rhodes Island" : k === "cef" ? "CEF Raiders" : "November-9 Handbook";
+  document.title = k === "ri" ? "Rhodes Island" : "November-9 Handbook";
   document.body.classList.toggle("ri", k === "ri");
-  document.body.classList.toggle("cef", k === "cef");
   document.getElementById("sitefoot").textContent = x.est;
-  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = k === "ri" ? "#3a96ff" : k === "cef" ? "#7d7a52" : "#100f0d";
+  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = k === "ri" ? "#3a96ff" : "#100f0d";
 }
 const sech = t => `<div class="sec-h nocode cut"><h2>${t}</h2></div>`;
 
@@ -1255,8 +1253,12 @@ function rhodesUnits(){
       <h3>CEF "Raiders"</h3>
       <p>CEF, the Contingency Expeditionary Force, serves as the specialized combative force for RHODES ISLAND, specializing in forward recon, security, protection, area denial, and rapid seizure of territory. The CEF is made up of the best of the best, and draws multidisciplinary personnel from all branches of RHODES ISLAND. The CEF, along with N-9, are the only two units that exist and operate prior to the activation of the contingency.</p>
       <p>The CEF logo is the CABAL TACTICAL tower, bearing the signature skull from their namesake: MARSOC, or the Marine Raiders. The tower is usually flanked on either side by scimitars, and sometimes encircled by a wreath.</p>
-      <p>The CEF has a portal of its own, covering its mission, organization, selection, and training.</p>
-      <a class="btn cut" href="cef.html#/cef">Open CEF Raiders portal &#9654;</a>
+    </div>
+  </article>
+  <article class="unit noimg cut">
+    <div>
+      <h3>RHODES CADRE</h3>
+      <p>The RHODES CADRE, also called the RHODES ISLAND TACTICAL CADRE, is the official integrated security team for RHODES ISLAND. The Cadre oversees security operations and are the primary shot-callers for RHODES ISLAND's security forces and all external operational forces.</p>
     </div>
   </article>`;
 }
@@ -1381,17 +1383,10 @@ function rhodesResources(){
 // ---- Field Guide ----
 // turn "NQ.S1" / "NQ.F3" in text into links to that qualification section
 const QKEY = {S:"shooting", F:"firstaid", P:"physical", N:"nav", M:"movement", R:"radio", L:"leadership", T:"judgment"};
-const SITEKEY = () => { const r = window.DEFAULT_ROUTE || ""; return r.indexOf("rhodes") > -1 ? "ri" : r.indexOf("#/cef") > -1 ? "cef" : "n9"; };
-const ON_RI = () => SITEKEY() === "ri";
-const lk = t => esc(t).replace(/NQ\.(S\.A|[SFPNMRLT]\d)|SG\.(\d+|Q)\b|RF\.(\d+)\b|CF\.(\d+)\b/g, (m, c, n, r, f) => {
-  const k = SITEKEY();
-  if (f) return k === "cef" ? `<a class="linkcode" href="#/cef/study/cf${f}">${m}</a>` : m;
-  if (r) return k === "ri" ? `<a class="linkcode" href="#/rhodes-island/field/rf${r}">${m}</a>` : k === "cef" ? `<a class="linkcode" href="rhodes-island.html#/rhodes-island/field/rf${r}">${m}</a>` : m;
-  const pre = k === "cef" ? "index.html" : "";
-  if (k === "ri") return m;
-  return c ? `<a class="linkcode" href="${pre}#/qualification/${QKEY[c[0]]}@NQ.${c}">NQ.${c}</a>`
-    : `<a class="linkcode" href="${pre}#/study/${n === "Q" ? "sgq" : "sg" + n}">SG.${n}</a>`;
-});
+const ON_RI = () => (window.DEFAULT_ROUTE || "").indexOf("rhodes") > -1;
+const lk = t => esc(t).replace(/NQ\.(S\.A|[SFPNMRLT]\d)|SG\.(\d+|Q)\b|RF\.(\d+)\b/g, (m, c, n, r) => ON_RI() ? (r ? `<a class="linkcode" href="#/rhodes-island/field/rf${r}">${m}</a>` : m) : c
+  ? `<a class="linkcode" href="#/qualification/${QKEY[c[0]]}@NQ.${c}">NQ.${c}</a>`
+  : `<a class="linkcode" href="#/study/${n === "Q" ? "sgq" : "sg" + n}">SG.${n}</a>`);
 
 function fieldGuide(){
   const g = FIELDGUIDE;
@@ -2302,413 +2297,16 @@ GEN.rf7 = [
 ];
 /* ============ END RF ============ */
 
-/* ============ CEF RAIDERS SITE ============ */
-const CEF_ORG = [
-  ["Fire team","4","The basic element. The same four-person team that trains under the N-9 movement and signal standards (SG.6)."],
-  ["Element","8","Two fire teams under one element leader."],
-  ["Team","Up to 14","Two elements plus the specialists below. Modeled on the Marine Raider team of 14."],
-  ["Troop","4 teams","Four teams under a troop commander and a senior team chief."],
-  ["Group","Several troops","Formed only as people become available. The CEF is small now and grows when the contingency is activated."]
-];
-const CEF_ROLES = [
-  ["Team Leader","Plans the mission, makes decisions, and reports. Responsible for the team's lives and for the mission (NQ.L1, NQ.L2)."],
-  ["Team Chief","The most experienced operator. Sets and enforces standards, trains the team, and advises the leader."],
-  ["Element Leaders (2)","Each leads a fire team of 4 and keeps control of movement and sectors (NQ.M1, NQ.M3)."],
-  ["Rescue Operators","The core of each element: security, movement, entry, and clearing with strict discrimination of targets (NQ.M2, NQ.T1)."],
-  ["Breacher","Gets the team through doors, locks, and barriers quickly and safely, with the right tool and the right plan."],
-  ["Overwatch Marksman","Watches from a position of advantage, gives early warning, and provides precision fire only on a positively identified threat (NQ.S.A)."],
-  ["Medics (2)","Lead casualty care and extraction. Run MARCHE and prepare the 9-line (NQ.F7, SG.1, SG.4, RF.1)."],
-  ["Communications","Keeps the PACE plan working and sends clear, short reports (NQ.R1, NQ.R2, RF.7)."],
-  ["Reconnaissance and Intelligence","Plans routes, observes, keeps the observation log, and builds the picture of the area (NQ.N1, NQ.N2)."],
-  ["Driver and Logistics","Moves people and supplies, keeps vehicles running, and tracks fuel, water, and ammunition (RF.5, RF.11)."],
-  ["Attached Specialists","Drawn from all branches of RHODES ISLAND when the mission needs them: engineers, water, power, medicine, and communications (RF.1 to RF.7)."]
-];
-const CEF_STAGES = [
-  ["Stage 1: Screening","Before assessment","Records, references, a medical clearance, and an interview. The candidate must already hold every N-9 qualification (NQ.S, NQ.F, NQ.P, NQ.N, NQ.M, NQ.R, NQ.L, NQ.T), including the HRT physical extras and NQ.S.A."],
-  ["Stage 2: Assessment","About 4 weeks (CEF standard)","Week 1: physical and orientation (runs, rucks, swim, calisthenics). Week 2: land navigation and patrolling under load. Week 3: team events, casualty carries, and leadership in turns. Week 4: decision exercises, a tabletop plan, and an interview board (NQ.T2)."],
-  ["Stage 3: Selection board","End of assessment","Cadre review every candidate's scores, peer reports, and conduct. Finishing assessment does not guarantee selection. The board picks people it will trust with lives."],
-  ["Stage 4: Raider Course","16 weeks","Selected candidates enter the CEF Raider Course. They can be removed for safety, conduct, or failing a pass standard."]
-];
-const CEF_ATTR = [
-  "Character: honest, humble, and reliable when no one is watching.",
-  "Judgment: makes sound decisions when tired, hungry, and under pressure.",
-  "Teamwork: helps others and puts the team first. Picks up the weakest link.",
-  "Resilience: keeps going, and knows the difference between hard and unsafe.",
-  "Learning: takes feedback, fixes mistakes, and does not repeat them.",
-  "Physical fitness: meets the NQ.P1 and NQ.P2 standards, including the HRT extras."
-];
-const CEF_SAFE = [
-  "Medical staff and a lifeguard are present for every physical and water event. A safety vehicle follows every run and ruck.",
-  "Medical clearance before any event. Candidates are screened again after heat, cold, or injury.",
-  "Everyone works in pairs. No one rucks, runs, or swims alone.",
-  "Water, food, and rest are provided on a published schedule. Selection tests judgment and resilience, not cruelty. Hazing is never allowed.",
-  "A candidate may stop at any time for safety. Cadre may stop any candidate at any time for safety.",
-  "All force-on-force events use simulation or training weapons. Live fire happens only on a certified range with a range safety officer."
-];
-const CEF_PIPE = [
- { id:"cp1", code:"CP.1", title:"Basic Skills", when:"Weeks 1 to 3", goal:"Make every candidate safe, fit, and fluent in the fundamentals before any tactics.",
-   lessons:[
-    ["Patrolling and movement","Warning order, preparation, movement formations, and halts in the open (SG.6). Day and night navigation (SG.5)."],
-    ["Tactical casualty care","Run MARCHE and a casualty scenario from care under fire through evacuation (SG.4, SG.1)."],
-    ["Radio and reports","PACE, call format, MIST, SALUTE, SITREP, and the 9-line, from memory (SG.2, SG.3, CF.4)."],
-    ["Fitness build","Three runs and two rucks a week, built up by no more than 10 percent. Pull-ups, push-ups, and water confidence (SG.10)."]
-   ],
-   exit:["Night land navigation course passed (NQ.N2).","Casualty scenario passed (NQ.F7).","Send reports from memory with no errors (NQ.R2).","Physical gates met (NQ.P1)."] },
- { id:"cp2", code:"CP.2", title:"Small Unit Tactics", when:"Weeks 4 to 7", goal:"Move and fight as one team, with discipline and clear communication.",
-   lessons:[
-    ["Fire team and element","Bounding and traveling overwatch, sectors, and spacing (NQ.M1). Practice until it is automatic."],
-    ["Reaction to contact","Return fire or take cover, call 'contact', and break contact by pairs to a rally point with a head count (SG.6)."],
-    ["Danger areas and halts","Post security, cross by pairs, and keep all-round observation."],
-    ["Observation posts and security","Set up a post, assign sectors, hand over, and keep a log (CF.4, SG.12)."],
-    ["Planning and rehearsal","Warning order, plan, order, back-brief, and rehearsal (CF.5, SG.7)."]
-   ],
-   exit:["Lead a fire team patrol with a graded order and AAR.","Movement and signals standard met (NQ.M1, NQ.M3).","Command under stress passed (NQ.L2)."] },
- { id:"cp3", code:"CP.3", title:"Rescue Operations", when:"Weeks 8 to 11", goal:"Rescue people safely: plan, contain, enter, treat, and hand over, with strict control of force.",
-   lessons:[
-    ["The rescue sequence","Intelligence and planning, contain the area, rescue, treat and evacuate, hand over (CF.3)."],
-    ["Entry and clearing","Stack, entry, sectors, and holds, using simulation weapons only (NQ.M2). Safety and muzzle discipline first (SG.9)."],
-    ["Target discrimination","No-shoot targets, positive identification, backstops, and use of force (NQ.T1, SG.8)."],
-    ["Casualty extraction","Care under fire, drags and carries, loading a vehicle, and a 9-line for evacuation (SG.1, SG.4)."],
-    ["Civilians and de-escalation","Speak to frightened or hostile people, control a crowd, and protect noncombatants (SG.8)."]
-   ],
-   exit:["Room entry and clearing passed (NQ.M2).","Use of force and tactical decision passed (NQ.T1, NQ.T2).","Graded rescue scenario with zero safety violations."] },
- { id:"cp4", code:"CP.4", title:"Reconnaissance & Security", when:"Weeks 12 to 14", goal:"See without being seen, secure what matters, and hand sites over cleanly.",
-   lessons:[
-    ["Reconnaissance","Route, area, and site reconnaissance. Observe, record, and report without being detected (CF.4)."],
-    ["Checkpoints and convoys","Lane layout, searchers and cover team separate, escort spacing, and a plan for a breakdown or contact (SG.12)."],
-    ["Area denial","Close an area to protect people from a hazard or from armed groups, with signs, barriers, and patrols."],
-    ["Site seizure and handover","Take and hold a critical site such as a water plant, clinic, or power station, then hand it to civil authority (RF.2, RF.6, RF.11)."]
-   ],
-   exit:["A written reconnaissance report with sketches and a SALUTE report.","Set up a checkpoint and run it safely.","Plan a site seizure and handover."] },
- { id:"cp5", code:"CP.5", title:"Final Exercise", when:"Weeks 15 to 16", goal:"Prove the whole course in a multi-day scenario, with leadership rotated among candidates.",
-   lessons:[
-    ["Scenario","Plan, reconnoiter, rescue, secure a site, and evacuate casualties. Every candidate leads at least one phase."],
-    ["After-action review","Everyone speaks. The focus is on actions, not people (SG.7)."],
-    ["Graduation","Cadre and peer review, then the board confirms each Raider."]
-   ],
-   exit:["Lead a phase of the final exercise.","Zero safety violations.","Pass the final board."] }
-];
-const CFDECKS = [
- { id:"cf1", code:"CF.1", title:"Mission, Role & Rules of Action", quals:"All Raiders",
-   blurb:"Why the CEF exists, what it does, and the rules that decide every use of force.",
-   ref:[
-    {h:"Mission", p:"CEF, the Contingency Expeditionary Force, is the specialized combative force of RHODES ISLAND. It is the primary action force when aggressive action is necessary to save lives."},
-    {h:"Specialties", list:["Forward reconnaissance.","Security and protection.","Area denial.","Rapid seizure of territory, to protect people and critical sites, followed by handover to civil authority."]},
-    {h:"Rules of action", list:[
-      "Save life first. The point of force is to protect people.",
-      "Identify the target. Never shoot at something you have not positively identified.",
-      "Use the least force that will work, and stop when the threat stops.",
-      "Protect noncombatants, and know what is behind your target.",
-      "Treat every captured or surrendering person humanely, and give them medical care.",
-      "Operate lawfully. Hand over to civil authority as soon as it can act.",
-      "Report and review. Every action ends with an after-action review."
-    ]},
-    {h:"Before the contingency", p:"The CEF and N-9 are the only two units that exist and operate before the contingency is activated."}
-   ],
-   cards:[
-    ["What does CEF stand for?","Contingency Expeditionary Force."],
-    ["What is the CEF's role?","The primary action force when aggressive action is necessary to save lives."],
-    ["What are the CEF's specialties?","Forward recon, security, protection, area denial, and rapid seizure of territory."],
-    ["Which two units operate before the contingency?","The CEF and N-9."],
-    ["What is the purpose of force in the CEF?","To protect and save lives."],
-    ["Rule 1 of the rules of action?","Save life first."],
-    ["Rule 2 of the rules of action?","Identify the target before you shoot."],
-    ["Rule 3 of the rules of action?","Use the least force that will work, and stop when the threat stops."],
-    ["Rule 4 of the rules of action?","Protect noncombatants and know what is behind your target."],
-    ["Rule 5 of the rules of action?","Treat captured or surrendering people humanely and give them medical care."],
-    ["Rule 6 of the rules of action?","Operate lawfully and hand over to civil authority when it can act."],
-    ["Rule 7 of the rules of action?","Report and review every action."],
-    ["What do you hand a seized site over to?","Civil authority, as soon as it can act."],
-    ["What does the CEF emblem show?","The CABAL TACTICAL tower with the Raider skull, flanked by scimitars."]
-   ]},
- { id:"cf2", code:"CF.2", title:"Team Structure & Roles", quals:"All Raiders",
-   blurb:"How a Raider team is built, who does what, and how it scales.",
-   ref:[
-    {h:"Structure", cols:["Unit","Size","Notes"], rows:CEF_ORG},
-    {h:"Roles", cols:["Role","Duties"], rows:CEF_ROLES},
-    {h:"Reference: Marine Raider structure", p:"The Marine Raider Regiment has a headquarters company and three battalions. Each battalion has four companies, and each company has four teams of 14. A captain commands each team and a master sergeant is the team chief."}
-   ],
-   cards:[
-    ["How many are in a CEF fire team?","4."],
-    ["How many are in a CEF element?","8, two fire teams."],
-    ["How many are in a full CEF team?","Up to 14."],
-    ["How many teams are in a troop?","4."],
-    ["How many people are in 3 full teams of 14?","42."],
-    ["Who sets and enforces standards on the team?","The team chief."],
-    ["Who leads each fire team?","An element leader."],
-    ["Which role gets the team through doors and barriers?","The breacher."],
-    ["Which role watches from a position of advantage?","The overwatch marksman."],
-    ["Which two roles run casualty care and extraction?","The medics, two per team."],
-    ["Who keeps the PACE plan working?","The communications operator."],
-    ["Who plans routes and keeps the observation log?","Reconnaissance and intelligence."],
-    ["Who tracks fuel, water, and ammunition?","Driver and logistics."],
-    ["How many are in a Marine Raider team?","14."],
-    ["Who commands a Marine Raider team?","A captain, with a master sergeant as team chief."]
-   ]},
- { id:"cf3", code:"CF.3", title:"Rescue & Security Operations", quals:"NQ.M2, NQ.T1, NQ.T2",
-   blurb:"The sequence for a rescue, and the rules for security, checkpoints, area denial, and site handover.",
-   ref:[
-    {h:"The rescue sequence", list:[
-      "Plan: gather information about the people, the place, and the threat. Choose the safest option that works.",
-      "Contain: close off the area so no one can leave or enter, and keep bystanders away.",
-      "Rescue: move fast with a rehearsed plan, control the scene, and identify every person before force.",
-      "Treat and evacuate: MARCHE, move to cover, and send the 9-line (SG.1, SG.4).",
-      "Hand over: pass the people and the site to civil authority, with a report."
-    ]},
-    {h:"Priorities of life", p:"Hostages and victims first, then bystanders, then the team, then the subject (SG.8)."},
-    {h:"Security tasks", list:[
-      "Convoys: keep spacing, check radios, and have a plan for a breakdown or contact.",
-      "Checkpoints: signs and lights, searchers separate from the cover team, and no one in the path of a vehicle (SG.12).",
-      "Area denial: close an area to keep people out of danger, using signs, barriers, and patrols.",
-      "Site seizure: take and hold a critical site, then hand it to civil authority."
-    ]},
-    {h:"Casualty extraction", list:[
-      "Care under fire: return fire or take cover, stop massive bleeding, and move the casualty to cover.",
-      "Move the casualty by drag or carry to a safe place, then reassess.",
-      "Prepare the 9-line and the MIST report while treating (SG.1, SG.3)."
-    ]}
-   ],
-   cards:[
-    ["What are the five steps of the rescue sequence?","Plan, contain, rescue, treat and evacuate, hand over."],
-    ["What does 'contain' mean in a rescue?","Close off the area so no one leaves or enters and bystanders stay away."],
-    ["Who is protected first?","Hostages and victims."],
-    ["What is the order of safety priorities?","Hostages and victims, bystanders, the team, then the subject."],
-    ["What must happen before force is used?","Positive identification of the threat."],
-    ["Why know what is behind your target?","A missed shot can hit someone else."],
-    ["What do you do in care under fire?","Return fire or take cover, stop massive bleeding, and move the casualty to cover."],
-    ["What do you prepare while treating a casualty?","The 9-line and the MIST report."],
-    ["Who must not stand in a vehicle's path at a checkpoint?","Anyone."],
-    ["Why separate searchers from the cover team?","So someone is always watching while others search."],
-    ["What is area denial?","Closing an area to keep people out of danger."],
-    ["Who gets a seized site after it is secured?","Civil authority."],
-    ["What is the last step of the rescue sequence?","Hand over the people and the site, with a report."],
-    ["What should every convoy have a plan for?","A breakdown or contact."]
-   ]},
- { id:"cf4", code:"CF.4", title:"Reconnaissance & Reporting", quals:"NQ.N1, NQ.N2, NQ.R2",
-   blurb:"How to see without being seen and report what you saw, not what you think.",
-   ref:[
-    {h:"Purpose", p:"Reconnaissance gets information. The mission is to come back with it, not to fight. Avoid contact unless the mission or safety requires it."},
-    {h:"Types", list:["Route: is the road, bridge, or path passable and safe?","Area: what is in this area, and who is in it?","Site: what is the layout, the entrances, and the people at this place?"]},
-    {h:"How to observe", list:[
-      "Use cover and concealment. Do not skyline yourself on a ridge.",
-      "Scan in sectors, from near to far, and then again.",
-      "Watch for patterns: who comes and goes, when, and how many.",
-      "Keep a log with times. Record what you saw, not what you think.",
-      "Make a sketch with a north arrow and distances.",
-      "Leave no trace and return the way you planned, or by your alternate."
-    ]},
-    {h:"Reporting", list:["Use SALUTE: Size, Activity, Location, Unit, Time, Equipment (SG.3).","Send 'negative' reports too. 'Nothing seen' is information.","Send reports on the radio schedule. Keep them short and use call signs (SG.2)."]}
-   ],
-   cards:[
-    ["What is the purpose of reconnaissance?","To get information and bring it back."],
-    ["Should recon try to fight?","No. Avoid contact unless the mission or safety requires it."],
-    ["What are the three types of recon?","Route, area, and site."],
-    ["What does SALUTE stand for?","Size, Activity, Location, Unit, Time, Equipment."],
-    ["Why avoid skylining yourself?","You are easy to see against the sky."],
-    ["How do you scan an area?","In sectors, from near to far, then again."],
-    ["What goes in an observation log?","What you saw, with times, not what you think."],
-    ["What do you add to every sketch?","A north arrow and distances."],
-    ["What is a negative report?","A report that nothing was seen."],
-    ["Why send negative reports?","'Nothing seen' is useful information."],
-    ["Why watch for patterns?","They show who comes and goes, when, and how many."]
-   ]},
- { id:"cf5", code:"CF.5", title:"Mission Planning & Orders", quals:"NQ.L1, NQ.L2",
-   blurb:"Plan with METT-TC, give a clear order, and rehearse. A simple plan that everyone understands beats a clever one that no one does.",
-   ref:[
-    {h:"METT-TC", cols:["Letter","Question"], rows:[
-      ["M","Mission: what must be done, and why?"],
-      ["E","Enemy: who or what is the threat, and what can they do?"],
-      ["T","Terrain and weather: how do the ground and weather affect us and them?"],
-      ["T","Troops and support available: who and what do we have?"],
-      ["T","Time available: how long do we have to plan and act?"],
-      ["C","Civil considerations: who else is there, and how will they be affected?"]
-    ]},
-    {h:"Planning rules", list:[
-      "Plan backward from the objective. Work out what must happen last, then what comes before it.",
-      "Use no more than one third of the time to plan, and leave two thirds for the people under you to plan and rehearse.",
-      "Know the intent two levels up, so you can act if the plan fails.",
-      "Have a plan for what goes wrong: actions on contact, abort criteria, and the PACE plan (SG.2).",
-      "Rehearse. A rehearsed plan survives contact better.",
-      "Back-brief. Each person repeats their task."
-    ]},
-    {h:"The order", p:"Use the five paragraphs: Situation, Mission, Execution, Sustainment, and Command and signal (SG.7)."}
-   ],
-   cards:[
-    ["What does METT-TC stand for?","Mission, Enemy, Terrain and weather, Troops and support, Time, Civil considerations."],
-    ["What does the C in METT-TC stand for?","Civil considerations."],
-    ["What are the five paragraphs of an order?","Situation, Mission, Execution, Sustainment, Command and signal."],
-    ["What is reverse planning?","Plan backward from the objective."],
-    ["What is the one-third, two-thirds rule?","Use one third of the time to plan and leave two thirds for the people under you."],
-    ["Why know the intent two levels up?","So you can act if the plan fails."],
-    ["What do you plan for besides success?","What goes wrong: contact, abort criteria, and communications failure."],
-    ["Why rehearse?","A rehearsed plan survives contact better."],
-    ["What is a back-brief?","Each person repeats their task and the plan to the leader."],
-    ["What does an abort criterion do?","Says when to stop and withdraw."]
-   ]},
- { id:"cf6", code:"CF.6", title:"Raider Heritage", quals:"All Raiders",
-   blurb:"Where the name and the spirit come from. The CEF takes its name and emblem from the Marine Raiders.",
-   ref:[
-    {h:"The first Raiders", p:"The Marine Raiders of World War II were an elite amphibious light infantry force. The modern Marine Raiders are named in their honor."},
-    {h:"The modern Marine Raiders", p:"The Marine Raider Regiment, part of Marine Forces Special Operations Command (MARSOC), has been active since 2006 and is based at Camp Lejeune, North Carolina and Camp Pendleton, California. On 6 August 2014 its units were officially given the Marine Raider name, in commemoration of the World War II Raiders."},
-    {h:"Mottos", list:[
-      "'Always Faithful, Always Forward' is listed as the Marine Raider Regiment's motto.",
-      "'Spiritus Invictus', meaning an unconquerable spirit, is the motto MARSOC uses and the one Raiders are best known for."
-    ]},
-    {h:"Selection and training in the real force", p:"Marine Raider candidates pass a screening and an Assessment and Selection program, and then attend the roughly nine-month Marine Raider Course. Published lengths of Assessment and Selection have varied, so this site gives no exact figure. The CEF's own assessment and course are shorter and are built on N-9 qualifications."},
-    {h:"The CEF emblem", p:"The CEF emblem is the CABAL TACTICAL tower bearing the signature skull from MARSOC, the Marine Raiders, usually flanked by scimitars and sometimes encircled by a wreath."}
-   ],
-   cards:[
-    ["What were the World War II Marine Raiders?","An elite amphibious light infantry force."],
-    ["When did Marine Raider units officially get the Raider name back?","6 August 2014."],
-    ["Where is the Marine Raider Regiment based?","Camp Lejeune, North Carolina, and Camp Pendleton, California."],
-    ["Which motto is listed for the Marine Raider Regiment?","Always Faithful, Always Forward."],
-    ["What does 'Spiritus Invictus' mean?","An unconquerable spirit."],
-    ["About how long is the Marine Raider Course?","About nine months."],
-    ["What does the CEF emblem draw on?","The CABAL TACTICAL tower and the Marine Raider skull."],
-    ["Which Marine command does the Raider Regiment belong to?","Marine Forces Special Operations Command (MARSOC)."],
-    ["How many people are in a Marine Raider team?","14."],
-    ["Who commands a Marine Raider team?","A captain, with a master sergeant as team chief."]
-   ]}
-];
-GEN.cf2 = [
-  () => { const t = rnd(2, 6), r = t * 14; return { q:`${t} full CEF teams of 14: how many people?`, a:String(r), w:uniq([r + 14, r - 14, t * 12, t * 4, r + 4].map(String), String(r), 3) }; },
-  () => { const n = rnd(2, 12), r = n * 4; return { q:`${n} fire teams: how many people at 4 per team?`, a:String(r), w:uniq([n * 8, n * 3, n * 14, r + 4, r - 4].map(String), String(r), 3) }; },
-  () => { const t = rnd(1, 4), r = t * 8; return { q:`${t} elements at 8 people each: how many in total?`, a:String(r), w:uniq([t * 4, t * 14, r + 8, t * 12, r - 8].map(String), String(r), 3) }; }
-];
-GEN.cf5 = [
-  orderQ("METT-TC: which element is number", ["Mission","Enemy","Terrain and weather","Troops and support available","Time available","Civil considerations"]),
-  orderQ("The five-paragraph order: which paragraph is", ["Situation","Mission","Execution","Sustainment","Command and signal"]),
-  () => { const m = pick([30, 60, 90, 120, 180]); const r = m / 3, o = m - r; return { q:`You have ${m} minutes. By the one-third, two-thirds rule, how many minutes do your people get?`, a:o + " minutes", w:uniq([r, m / 2, o + 10, r + 10, m].map(v => v + " minutes"), o + " minutes", 3) }; }
-];
-GEN.cf3 = [ orderQ("The rescue sequence: which step is", ["Plan","Contain","Rescue","Treat and evacuate","Hand over"]) ];
-
-const cefMissions = [
-  ["Forward reconnaissance","Find out what is ahead before the force or the people arrive. See without being seen, and report (CF.4)."],
-  ["Security and protection","Protect clinics, water points, convoys, and crowds from armed threats."],
-  ["Rescue","Free hostages, extract casualties, and bring people out of danger (CF.3)."],
-  ["Area denial","Close an area to keep people out of a hazard or armed groups out of a place that matters."],
-  ["Rapid seizure","Take and hold critical sites such as a water plant, clinic, or power station, then hand them to civil authority."]
-];
-function cefHome(){
-  const tasks = cefMissions.map(m => `<li class="lesson cut"><b>${esc(m[0])}</b>${lk(m[1])}</li>`).join("");
-  return `
-  <p class="eyebrow">// CABAL Tactical International</p>
-  <h1>CEF <span class="tag">Raiders</span></h1>
-  <p class="motto" style="font-size:1.25rem;letter-spacing:.18em">Contingency Expeditionary Force</p>
-  ${rule}
-  <article class="unit cut">
-    <img src="img/cef.png" alt="CEF emblem: a tower bearing a skull, flanked by scimitars">
-    <div>
-      <p>CEF, the Contingency Expeditionary Force, serves as the specialized combative force for RHODES ISLAND, specializing in forward recon, security, protection, area denial, and rapid seizure of territory. The CEF is made up of the best of the best, and draws multidisciplinary personnel from all branches of RHODES ISLAND. The CEF, along with N-9, are the only two units that exist and operate prior to the activation of the contingency.</p>
-    </div>
-  </article>
-  <p>The Raiders are the primary action force of RHODES ISLAND. When aggressive action is necessary in order to save lives, they are the ones who go. They are heavily inspired by the Marine Raiders, and they hold themselves to the same simple standard: an unconquerable spirit, and a team that is stronger than any one of its members.</p>
-  <div class="sub">Sections</div>
-  <div class="tiles">
-    <a class="tile cut" href="#/cef/organization"><span class="idx">01</span><b>Organization &amp; Roles</b><span class="go"><span>ACCESS</span><span>&#9654;</span></span></a>
-    <a class="tile cut" href="#/cef/selection"><span class="idx">02</span><b>Selection &amp; Qualifications</b><span class="go"><span>ACCESS</span><span>&#9654;</span></span></a>
-    <a class="tile cut" href="#/cef/pipeline"><span class="idx">03</span><b>Raider Course</b><span class="go"><span>ACCESS</span><span>&#9654;</span></span></a>
-    <a class="tile cut" href="#/cef/study"><span class="idx">04</span><b>Study Guide</b><span class="go"><span>ACCESS</span><span>&#9654;</span></span></a>
-  </div>
-  <div style="margin-top:26px">${sech("Mission")}</div>
-  <p>Save lives by decisive, disciplined action when nothing less will work, and then hand control back to civil authority as soon as it can act.</p>
-  <ul class="lessons">${tasks}</ul>
-  <div style="margin-top:26px">${sech("Rules of Action")}</div>
-  <ul class="sq">
-    <li><b>Save life first.</b> The point of force is to protect people.</li>
-    <li><b>Identify before you shoot.</b> No positive identification, no shot.</li>
-    <li><b>Least force that works.</b> Stop when the threat stops.</li>
-    <li><b>Protect noncombatants,</b> and know what is behind your target.</li>
-    <li><b>Treat captured people humanely</b> and give them medical care.</li>
-    <li><b>Stay lawful.</b> Hand over to civil authority as soon as it can act.</li>
-    <li><b>Report and review.</b> Every action ends with an after-action review.</li>
-  </ul>
-  <div style="margin-top:26px">${sech("Heritage")}</div>
-  <p>The CEF emblem is the CABAL TACTICAL tower bearing the signature skull from the Marine Raiders, flanked by scimitars. The Raider name goes back to the Marine Raiders of World War II. Their modern successors are known by the motto <i>Spiritus Invictus</i>: an unconquerable spirit. Read more in <a class="linkcode" href="#/cef/study/cf6">CF.6</a>.</p>
-  <p class="callout cut">RHODES ISLAND and the CEF work lawfully and only as a backup plan. The CEF is not a plot to overthrow, challenge, or terrorize any government or society.</p>
-  <p class="xlink">Part of <a href="rhodes-island.html#/rhodes-island">RHODES ISLAND</a> &middot; Qualifications at <a href="index.html#/home">November-9</a></p>`;
-}
-function cefOrganization(){
-  return `${crumbs([["CEF","#/cef"],["Organization & Roles"]])}
-  <p class="eyebrow">// Structure</p>
-  <h1>Organization &amp; Roles</h1>${rule}
-  <p>A Raider team is built around a four-person fire team and scales with the people available. It is modeled on the Marine Raider team of 14, with a captain as team leader and a master sergeant as team chief.</p>
-  <div class="sub">Structure</div>
-  <div class="tblw"><table class="tbl"><thead><tr><th>Unit</th><th>Size</th><th>Notes</th></tr></thead><tbody>${CEF_ORG.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${lk(r[2])}</td></tr>`).join("")}</tbody></table></div>
-  <div class="sub">Roles in a team of 14</div>
-  <div class="tblw"><table class="tbl"><thead><tr><th>Role</th><th>Duties</th></tr></thead><tbody>${CEF_ROLES.map(r => `<tr><td>${esc(r[0])}</td><td>${lk(r[1])}</td></tr>`).join("")}</tbody></table></div>
-  <div class="sub">Command and control</div>
-  <ul class="sq">
-    <li>Everyone knows who is in command and who takes over, in writing, before every mission.</li>
-    <li>Everyone knows the leader's intent and the intent two levels up.</li>
-    <li>${lk("The PACE plan is briefed and rehearsed (SG.2).")}</li>
-    <li>Anyone, of any rank, can call stop for safety.</li>
-  </ul>
-  <p><a class="btn cut" href="#/cef/study/cf2">Study CF.2: Team Structure &amp; Roles &#9654;</a></p>`;
-}
-function cefSelection(){
-  const stages = CEF_STAGES.map(s => `<li class="lesson cut"><b>${esc(s[0])} <span class="pwhen">${esc(s[1])}</span></b>${lk(s[2])}</li>`).join("");
-  return `${crumbs([["CEF","#/cef"],["Selection & Qualifications"]])}
-  <p class="eyebrow">// Standards</p>
-  <h1>Selection &amp; Qualifications</h1>${rule}
-  <p>The CEF takes the best of the best. Selection tests character, judgment, teamwork, and resilience, and it starts from the N-9 qualifications as the entry standard. It is modeled on the way the Marine Raiders assess candidates: a screening, an assessment of about four weeks, and then a training course.</p>
-  <div class="sub">Entry requirement</div>
-  <p class="callout cut">Hold every <a href="index.html#/qualification">N-9 qualification</a>: shooting (NQ.S1 to S4 and NQ.S.A), first aid (NQ.F1 to F7), physical (NQ.P1 and NQ.P2 with the HRT extras), navigation (NQ.N1, N2), movement (NQ.M1 to M3), radio (NQ.R1, R2), leadership (NQ.L1, L2), and judgment (NQ.T1, T2).</p>
-  <div class="sub">Stages</div>
-  <ul class="lessons">${stages}</ul>
-  <div class="sub">What the board looks for</div>
-  <ul class="sq">${CEF_ATTR.map(a => `<li>${lk(a)}</li>`).join("")}</ul>
-  <div class="sub">Safety rules for selection</div>
-  <ul class="sq">${CEF_SAFE.map(a => `<li>${esc(a)}</li>`).join("")}</ul>`;
-}
-function cefPipeline(){
-  const phases = CEF_PIPE.map(p => `
-    <details class="phase" id="${p.id}">
-      <summary class="cut"><span class="code cut">${p.code}</span><span class="ptitle">${esc(p.title)}</span><span class="pwhen">${esc(p.when)}</span></summary>
-      <div class="pbody">
-        <p class="goal">${esc(p.goal)}</p>
-        <ul class="lessons">${p.lessons.map(l => `<li class="lesson cut"><b>${esc(l[0])}</b>${lk(l[1])}</li>`).join("")}</ul>
-        <div class="passbox cut"><h4>Pass standard</h4><ul class="sq">${p.exit.map(e => `<li>${lk(e)}</li>`).join("")}</ul></div>
-      </div>
-    </details>`).join("");
-  return `${crumbs([["CEF","#/cef"],["Raider Course"]])}
-  <p class="eyebrow">// 16 weeks</p>
-  <h1>Raider Course</h1>${rule}
-  <p>The Raider Course turns a selected candidate into a Raider. It runs in five phases over 16 weeks and builds on the N-9 qualifications. It is modeled on the Marine Raider training course, which starts with basic skills, then small unit tactics, and ends with a culminating exercise.</p>
-  <p class="callout cut">All force-on-force training uses simulation or training weapons. Live fire happens only on a certified range with a range safety officer.</p>
-  <div class="pipes">${phases}</div>`;
-}
-function cefStudyIndex(){
-  const list = CFDECKS.map(d => `<a class="pipe cut" href="#/cef/study/${d.id}"><span class="code cut">${d.code}</span><span class="ptitle">${esc(d.title)}</span><span class="pwhen">${esc(d.quals)}</span></a>`).join("");
-  return `${crumbs([["CEF","#/cef"],["Study Guide"]])}
-  <p class="eyebrow">// Learn the material</p>
-  <h1>Study Guide <span class="tag">CF</span></h1>${rule}
-  <p>Each deck has a reference sheet, flashcards, and a quiz. For the N-9 skills the Raiders also need, such as the 9-line, radio, first aid, and navigation, use the <a href="index.html#/study">N-9 Study Guide</a>.</p>
-  <div class="pipes">${list}</div>
-  <div class="foot"><span>Flashcard progress is saved on this device only.</span><button class="linkbtn" id="sreset">Clear all progress</button></div>`;
-}
-function cefDeck(id){
-  const d = CFDECKS.find(x => x.id === id);
-  if (!d) return cefStudyIndex();
-  return `${crumbs([["CEF","#/cef"],["Study Guide","#/cef/study"],[d.code]])}
-  <p class="eyebrow">// ${esc(d.quals)}</p>
-  <h1>${esc(d.title)} <span class="tag">${d.code}</span></h1>${rule}
-  <p>${lk(d.blurb)}</p>
-  <div class="segs" role="tablist"><button data-m="ref" class="on">Reference</button><button data-m="cards">Flashcards</button><button data-m="quiz">Quiz</button></div>
-  <div id="sbody"></div>`;
-}
-/* ============ END CEF ============ */
-
 function decks(){
   const cards = [];
   Object.values(QUALS).forEach(set => set.sections.forEach(sec => sec.drills.forEach(d =>
     cards.push([`${sec.code} ${d.n}${d.extra ? " (extra credit)" : ""}: what is the standard?`, (d.c ? d.c + " " : "") + d.t]))));
-  return STUDY.map(d => EXTRA[d.id] ? Object.assign({}, d, { cards:d.cards.concat(EXTRA[d.id]) }) : d).concat(NEWDECKS).concat(RFDECKS).concat(CFDECKS).concat([{ id:"sgq", code:"SG.Q", title:"Qualification Standards", quals:"All qualifications",
+  return STUDY.map(d => EXTRA[d.id] ? Object.assign({}, d, { cards:d.cards.concat(EXTRA[d.id]) }) : d).concat(NEWDECKS).concat(RFDECKS).concat([{ id:"sgq", code:"SG.Q", title:"Qualification Standards", quals:"All qualifications",
     blurb:"Every drill in every qualification, as a question and its exact standard. Use the flashcards to learn the pass marks.",
     ref:[{ h:"All standards", cols:["Drill","Standard"], rows:cards }], cards }]);
 }
 function studyIndex(){
-  const list = decks().filter(d => !d.id.startsWith("rf") && !d.id.startsWith("cf")).map(d => `<a class="pipe cut" href="#/study/${d.id}"><span class="code cut">${d.code}</span><span class="ptitle">${esc(d.title)}</span><span class="pwhen">${esc(d.quals)}</span></a>`).join("");
+  const list = decks().filter(d => !d.id.startsWith("rf")).map(d => `<a class="pipe cut" href="#/study/${d.id}"><span class="code cut">${d.code}</span><span class="ptitle">${esc(d.title)}</span><span class="pwhen">${esc(d.quals)}</span></a>`).join("");
   return `${crumbs([["Home","#/home"],["Study Guide"]])}
   <p class="eyebrow">// Learn the material</p>
   <h1>Study Guide <span class="tag">SG</span></h1>${rule}
@@ -2835,14 +2433,8 @@ function route(){
   else if (page === "rhodes-island/library") { html = rhodesLibrary(); site = "ri"; }
   else if (page === "rhodes-island/resources") { html = rhodesResources(); site = "ri"; }
   else if (page.startsWith("rhodes-island/field/")) { sk = page.split("/")[2]; html = fieldPage(sk); site = "ri"; }
-  else if (page === "cef") { html = cefHome(); site = "cef"; }
-  else if (page === "cef/organization") { html = cefOrganization(); site = "cef"; }
-  else if (page === "cef/selection") { html = cefSelection(); site = "cef"; }
-  else if (page === "cef/pipeline") { html = cefPipeline(); site = "cef"; }
-  else if (page === "cef/study") { html = cefStudyIndex(); site = "cef"; }
-  else if (page.startsWith("cef/study/")) { sk = page.split("/")[2]; html = cefDeck(sk); site = "cef"; }
   else html = home();
-  const own = SITEKEY();
+  const own = (window.DEFAULT_ROUTE || "#/home").indexOf("rhodes") > -1 ? "ri" : "n9";
   if (site !== own) { location.replace(window.DEFAULT_ROUTE); return; }
   setSite(site);
   app.innerHTML = html;
@@ -2850,7 +2442,7 @@ function route(){
   if (qk) wireQual(qk, anchor);
   if (page === "field-guide") wireFG(anchor);
   if (sk) wireStudy(sk);
-  if (page === "study" || page === "cef/study") wireStudyIndex();
+  if (page === "study") wireStudyIndex();
   if (!qk && site === "n9" && page !== "qualification") wireSearch();
 }
 window.addEventListener("hashchange", route);
